@@ -25,6 +25,7 @@ var modules = {
   L43: require('../lib/utils-tools-level43-prediction-markets'),
   L44: require('../lib/utils-tools-level44-solana'),
   L45: require('../lib/utils-tools-level45-nft'),
+  L46: require('../lib/utils-tools-level46-sentiment'),
 };
 console.log = _realLog;
 
@@ -36,11 +37,7 @@ function buildSpec() {
 
   Object.keys(modules).forEach(function(key) {
     var mod = modules[key];
-    var tools = key === 'L36' ? mod.L36_TOOLS : key === 'L37' ? mod.L37_TOOLS :
-                key === 'L38' ? mod.L38_TOOLS : key === 'L39' ? mod.L39_TOOLS :
-                key === 'L40' ? mod.L40_TOOLS : key === 'L41' ? mod.L41_TOOLS :
-                key === 'L42' ? mod.L42_TOOLS : key === 'L43' ? mod.L43_TOOLS :
-                key === 'L44' ? mod.L44_TOOLS : mod.L45_TOOLS;
+    var tools = mod[key + '_TOOLS'] || [];
 
     tools.forEach(function(t) {
       var ep = '/api/x402/' + t.name;
@@ -106,6 +103,7 @@ function buildSpec() {
       { name: 'L43', description: 'Prediction Markets' },
       { name: 'L44', description: 'Solana Ecosystem (Jupiter/RPC)' },
       { name: 'L45', description: 'NFT & Collectibles Data' },
+      { name: 'L46', description: 'Market Sentiment & On-chain Composite' },
     ],
     paths: paths,
     'x-stats': {

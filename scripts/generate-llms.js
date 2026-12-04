@@ -21,6 +21,7 @@ var MODULES = [
   ['level43-prediction-markets', 'L43_TOOLS', 'Prediction Markets (Polymarket)'],
   ['level44-solana', 'L44_TOOLS', 'Solana Ecosystem (Jupiter + RPC)'],
   ['level45-nft', 'L45_TOOLS', 'NFT & Collectibles (CoinGecko NFT)'],
+  ['level46-sentiment', 'L46_TOOLS', 'Market Sentiment & On-chain Composite'],
 ];
 var loaded = [];
 MODULES.forEach(function(m) {

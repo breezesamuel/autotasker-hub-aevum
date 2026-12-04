@@ -99,6 +99,14 @@ All crypto tools are read-only metadata APIs. Prices in USDC per call.
 - GET /api/x402/nft_market_sentiment ($0.20) — [NFT] Aggregate NFT market sentiment: volume trend, floor drift, listing ratio | params: chain
 - GET /api/x402/nft_new_collection_alerts ($0.15) — [NFT] Recently launched collections with early trading volume | params: chain, min_volume_usd
 
+### Market Sentiment & On-chain Composite
+- GET /api/x402/market_fear_greed ($0.05) — [SENT] Crypto Fear & Greed Index (now + 7d + 30d history) | params: days
+- GET /api/x402/market_regime_score ($0.25) — [SENT] Composite market regime: F&G + BTC dominance + stablecoin supply + perp funding bias
+- GET /api/x402/stablecoin_flow_snapshot ($0.10) — [SENT] USDC/USDT total supply + 24h change (capital rotation signal)
+- GET /api/x402/onchain_activity_index ($0.15) — [SENT] On-chain activity composite: active L2 TVL trend + DEX volume + bridge flow | params: chain
+- GET /api/x402/sentiment_divergence_alerts ($0.20) — [SENT] Flag divergence between price and sentiment (contrarian signals)
+- GET /api/x402/macro_event_calendar ($0.15) — [SENT] Upcoming high-impact crypto/macro events (FOMC, ETF flows, token unlocks) | params: days_ahead
+
 ## Free samples
 - GET /api/x402/sample?limit=N — sample China trending data (no payment)
 - GET /api/x402/hotlist — China hot search boards ($0.05)

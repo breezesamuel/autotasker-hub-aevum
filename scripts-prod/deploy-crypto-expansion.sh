@@ -28,6 +28,10 @@ FILES=(
   "lib/utils-tools-level40-token-security.js"
   "lib/utils-tools-level41-hyperliquid.js"
   "lib/utils-tools-level42-crosschain.js"
+  "lib/utils-tools-level43-prediction-markets.js"
+  "lib/utils-tools-level44-solana.js"
+  "lib/utils-tools-level45-nft.js"
+  "lib/utils-tools-level46-sentiment.js"
 )
 for f in "${FILES[@]}"; do
   echo "  scp $f → $SERVER:$APP_DIR/$(basename $f)"
@@ -73,8 +77,8 @@ import sys,json
 d=json.load(sys.stdin)
 print('  toolCount:', d.get('toolCount'))
 print('  protocol:', d.get('protocol'))
-assert d.get('toolCount',0) >= 155, 'Expected >= 155 tools, got ' + str(d.get('toolCount'))
-print('  OK All 58 crypto endpoints registered in MCP')
+assert d.get('toolCount',0) >= 161, 'Expected >= 161 tools, got ' + str(d.get('toolCount'))
+print('  OK All 64 crypto endpoints registered in MCP')
 \"
 echo '  Checking discovery files...'
 python3 -c \"

@@ -32,8 +32,8 @@
     "llmsTxt": "https://autotasker.highkingflower.com/llms.txt"
   },
   "stats": {
-    "totalTools": 58,
-    "categories": 10,
+    "totalTools": 64,
+    "categories": 11,
     "priceRange": "$0.02 - $0.30 USDC per call",
     "dataSources": [
       "CoinGecko", "DefiLlama", "GeckoTerminal", "DEXScreener",
@@ -99,6 +99,12 @@
     {"name": "nft_floor_tracker", "priceUsd": 0.05, "category": "nft"},
     {"name": "nft_rarity_estimate", "priceUsd": 0.15, "category": "nft"},
     {"name": "nft_market_sentiment", "priceUsd": 0.20, "category": "nft"},
-    {"name": "nft_new_collection_alerts", "priceUsd": 0.15, "category": "nft"}
+    {"name": "nft_new_collection_alerts", "priceUsd": 0.15, "category": "nft"},
+    {"name": "market_fear_greed", "priceUsd": 0.05, "category": "sentiment"},
+    {"name": "market_regime_score", "priceUsd": 0.25, "category": "sentiment"},
+    {"name": "stablecoin_flow_snapshot", "priceUsd": 0.10, "category": "sentiment"},
+    {"name": "onchain_activity_index", "priceUsd": 0.15, "category": "sentiment"},
+    {"name": "sentiment_divergence_alerts", "priceUsd": 0.20, "category": "sentiment"},
+    {"name": "macro_event_calendar", "priceUsd": 0.15, "category": "sentiment"}
   ]
 }

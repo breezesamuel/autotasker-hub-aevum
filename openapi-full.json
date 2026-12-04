@@ -10331,6 +10331,339 @@
           "facilitator": "https://facilitator.payai.network"
         }
       }
+    },
+    "/api/x402/market_fear_greed": {
+      "get": {
+        "operationId": "market_fear_greed",
+        "summary": "[SENT] Crypto Fear & Greed Index (now + 7d + 30d history)",
+        "tags": [
+          "L46"
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "History window (max 365)"
+            },
+            "example": 7
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.05,
+          "price_atomic": 50000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/market_regime_score": {
+      "get": {
+        "operationId": "market_regime_score",
+        "summary": "[SENT] Composite market regime: F&G + BTC dominance + stablecoin supply + perp funding bias",
+        "tags": [
+          "L46"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.25,
+          "price_atomic": 250000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/stablecoin_flow_snapshot": {
+      "get": {
+        "operationId": "stablecoin_flow_snapshot",
+        "summary": "[SENT] USDC/USDT total supply + 24h change (capital rotation signal)",
+        "tags": [
+          "L46"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.1,
+          "price_atomic": 100000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/onchain_activity_index": {
+      "get": {
+        "operationId": "onchain_activity_index",
+        "summary": "[SENT] On-chain activity composite: active L2 TVL trend + DEX volume + bridge flow",
+        "tags": [
+          "L46"
+        ],
+        "parameters": [
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "base"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.15,
+          "price_atomic": 150000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/sentiment_divergence_alerts": {
+      "get": {
+        "operationId": "sentiment_divergence_alerts",
+        "summary": "[SENT] Flag divergence between price and sentiment (contrarian signals)",
+        "tags": [
+          "L46"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.2,
+          "price_atomic": 200000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/macro_event_calendar": {
+      "get": {
+        "operationId": "macro_event_calendar",
+        "summary": "[SENT] Upcoming high-impact crypto/macro events (FOMC, ETF flows, token unlocks)",
+        "tags": [
+          "L46"
+        ],
+        "parameters": [
+          {
+            "name": "days_ahead",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            },
+            "example": 14
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.15,
+          "price_atomic": 150000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
     }
   },
   "tags": [
@@ -10373,14 +10706,18 @@
     {
       "name": "L45",
       "description": "NFT & Collectibles Data"
+    },
+    {
+      "name": "L46",
+      "description": "Market Sentiment & On-chain Composite"
     }
   ],
   "x-stats": {
-    "total_endpoints": 162,
-    "categories": 10,
+    "total_endpoints": 168,
+    "categories": 11,
     "price_range": "$0.02-$0.30 USDC/call",
     "network": "Base (eip155:8453)",
     "payment": "x402 EIP-3009 USDC",
-    "crypto_endpoints": 58
+    "crypto_endpoints": 64
   }
 }
