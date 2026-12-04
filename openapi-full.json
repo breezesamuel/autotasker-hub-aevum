@@ -10664,6 +10664,378 @@
           "facilitator": "https://facilitator.payai.network"
         }
       }
+    },
+    "/api/x402/daily_crypto_briefing": {
+      "get": {
+        "operationId": "daily_crypto_briefing",
+        "summary": "[PREMIUM] One-call executive brief: regime + top movers + DEX + yields + sentiment + stablecoin flows",
+        "tags": [
+          "L47"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.5,
+          "price_atomic": 500000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/token_full_dossier": {
+      "get": {
+        "operationId": "token_full_dossier",
+        "summary": "[PREMIUM] Complete dossier for a token: price + security + holders + DEX pools + metadata in one call",
+        "tags": [
+          "L47"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Token symbol (e.g. USDC, LINK) or CoinGecko id"
+            }
+          },
+          {
+            "name": "contract",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional 0x contract for security scan"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.4,
+          "price_atomic": 400000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/tradable_signal_pack": {
+      "get": {
+        "operationId": "tradable_signal_pack",
+        "summary": "[PREMIUM] Actionable signal bundle: perps funding + OI + sentiment + whale flag, pre-ranked by conviction",
+        "tags": [
+          "L47"
+        ],
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "BTC"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.75,
+          "price_atomic": 750000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/portfolio_watch_report": {
+      "get": {
+        "operationId": "portfolio_watch_report",
+        "summary": "[PREMIUM] Multi-asset valuation + regime context + suggested hedges for a holdings list",
+        "tags": [
+          "L47"
+        ],
+        "parameters": [
+          {
+            "name": "holdings",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "description": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.5,
+          "price_atomic": 500000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/newcoin_radar": {
+      "get": {
+        "operationId": "newcoin_radar",
+        "summary": "[PREMIUM] Early-mover pack: new mints + first DEX pools + instant security flags",
+        "tags": [
+          "L47"
+        ],
+        "parameters": [
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "base"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.35,
+          "price_atomic": 350000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/whale_report": {
+      "get": {
+        "operationId": "whale_report",
+        "summary": "[PREMIUM] Large-activity report: big transfers + open-interest + funding, cross-sourced",
+        "tags": [
+          "L47"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "USDC"
+          },
+          {
+            "name": "min_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": ""
+            },
+            "example": 100000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array",
+                      "description": "Payment requirements"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.5,
+          "price_atomic": 500000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
     }
   },
   "tags": [
@@ -10710,14 +11082,18 @@
     {
       "name": "L46",
       "description": "Market Sentiment & On-chain Composite"
+    },
+    {
+      "name": "L47",
+      "description": "Premium Bundled Briefings (high-ARPU)"
     }
   ],
   "x-stats": {
-    "total_endpoints": 168,
-    "categories": 11,
+    "total_endpoints": 174,
+    "categories": 12,
     "price_range": "$0.02-$0.30 USDC/call",
     "network": "Base (eip155:8453)",
     "payment": "x402 EIP-3009 USDC",
-    "crypto_endpoints": 64
+    "crypto_endpoints": 70
   }
 }

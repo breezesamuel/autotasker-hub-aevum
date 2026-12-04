@@ -107,6 +107,14 @@ All crypto tools are read-only metadata APIs. Prices in USDC per call.
 - GET /api/x402/sentiment_divergence_alerts ($0.20) — [SENT] Flag divergence between price and sentiment (contrarian signals)
 - GET /api/x402/macro_event_calendar ($0.15) — [SENT] Upcoming high-impact crypto/macro events (FOMC, ETF flows, token unlocks) | params: days_ahead
 
+### Premium Bundled Briefings (high-ARPU)
+- GET /api/x402/daily_crypto_briefing ($0.50) — [PREMIUM] One-call executive brief: regime + top movers + DEX + yields + sentiment + stablecoin flows
+- GET /api/x402/token_full_dossier ($0.40) — [PREMIUM] Complete dossier for a token: price + security + holders + DEX pools + metadata in one call | params: token (required), contract
+- GET /api/x402/tradable_signal_pack ($0.75) — [PREMIUM] Actionable signal bundle: perps funding + OI + sentiment + whale flag, pre-ranked by conviction | params: symbol
+- GET /api/x402/portfolio_watch_report ($0.50) — [PREMIUM] Multi-asset valuation + regime context + suggested hedges for a holdings list | params: holdings (required)
+- GET /api/x402/newcoin_radar ($0.35) — [PREMIUM] Early-mover pack: new mints + first DEX pools + instant security flags | params: chain
+- GET /api/x402/whale_report ($0.50) — [PREMIUM] Large-activity report: big transfers + open-interest + funding, cross-sourced | params: token, min_usd
+
 ## Free samples
 - GET /api/x402/sample?limit=N — sample China trending data (no payment)
 - GET /api/x402/hotlist — China hot search boards ($0.05)

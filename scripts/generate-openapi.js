@@ -26,6 +26,7 @@ var modules = {
   L44: require('../lib/utils-tools-level44-solana'),
   L45: require('../lib/utils-tools-level45-nft'),
   L46: require('../lib/utils-tools-level46-sentiment'),
+  L47: require('../lib/utils-tools-level47-premium'),
 };
 console.log = _realLog;
 
@@ -104,6 +105,7 @@ function buildSpec() {
       { name: 'L44', description: 'Solana Ecosystem (Jupiter/RPC)' },
       { name: 'L45', description: 'NFT & Collectibles Data' },
       { name: 'L46', description: 'Market Sentiment & On-chain Composite' },
+      { name: 'L47', description: 'Premium Bundled Briefings (high-ARPU)' },
     ],
     paths: paths,
     'x-stats': {

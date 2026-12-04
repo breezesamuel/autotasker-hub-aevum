@@ -22,6 +22,7 @@ var MODULES = [
   ['level44-solana', 'L44_TOOLS', 'Solana Ecosystem (Jupiter + RPC)'],
   ['level45-nft', 'L45_TOOLS', 'NFT & Collectibles (CoinGecko NFT)'],
   ['level46-sentiment', 'L46_TOOLS', 'Market Sentiment & On-chain Composite'],
+  ['level47-premium', 'L47_TOOLS', 'Premium Bundled Briefings (high-ARPU)'],
 ];
 var loaded = [];
 MODULES.forEach(function(m) {
