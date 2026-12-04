@@ -44,13 +44,21 @@ if (ledger.pendingPayouts) {
   if (sorted[0]) console.log(`  Top accumulator: $${(Number(sorted[0].totalAtomic)/1e6).toFixed(4)} by ${sorted[0].name||sorted[0].agentId.slice(0,8)}`);
 }
 
-// Fix: update stats to be consistent
-ledger.stats.totalRevenueAtomic = String(calcHouse);
+// Fix: update stats to be consistent.
+// IMPORTANT: revenue must be GROSS (house + referrer). The previous version wrote
+// only the 90% house cut into totalRevenue*, which silently understated revenue
+// (e.g. $0.10 -> $0.09). Keep gross as the source of truth.
+const calcGross = ledger.entries.reduce((s, e) => s + Number(e.priceAtomic || 0), 0);
+ledger.stats.totalRevenueAtomic = String(calcGross);
 ledger.stats.totalReferrerPayoutsAtomic = String(calcRef);
-ledger.stats.totalCalls = ledger.entries.length;
-ledger.stats.totalRevenueUsd = parseFloat((calcHouse / 1e6).toFixed(6));
+ledger.stats.totalCalls = Math.max(
+  Number(ledger.stats.totalCalls || 0),
+  Number(ledger.stats.archivedCalls || 0) + ledger.entries.length
+);
+ledger.stats.totalRevenueUsd = parseFloat((calcGross / 1e6).toFixed(6));
 ledger.stats.totalReferrerPayoutsUsd = parseFloat((calcRef / 1e6).toFixed(6));
 ledger.stats.settledCount = ledger.entries.filter(e => e.txHash).length;
+if (ledger.stats.settledPayments == null) ledger.stats.settledPayments = ledger.stats.settledCount;
 
 fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2));
 console.log('\n✅ Ledger stats fixed and saved');
