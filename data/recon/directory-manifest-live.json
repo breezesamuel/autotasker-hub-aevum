@@ -1,0 +1,1330 @@
+{
+  "generatedAt": "2026-11-20T05:43:44.128Z",
+  "source": "https://autotasker.highkingflower.com/mcp (live tools/list, read-only)",
+  "service": {
+    "name": "AutoTasker Hub",
+    "description": "Real-time Chinese social media trending data API + MCP server, payable per-call via x402 USDC on Base mainnet.",
+    "url": "https://autotasker.highkingflower.com",
+    "mcp": "https://autotasker.highkingflower.com/mcp",
+    "mcpToolCall": "https://autotasker.highkingflower.com/mcp/tools/call",
+    "docs": {
+      "llms": "https://autotasker.highkingflower.com/llms.txt",
+      "discovery": "https://autotasker.highkingflower.com/.well-known/x402",
+      "agentCard": "https://autotasker.highkingflower.com/.well-known/agent-card.json",
+      "feed": "https://autotasker.highkingflower.com/feed.xml",
+      "trust": "https://autotasker.highkingflower.com/trust",
+      "proof": "https://autotasker.highkingflower.com/api/x402/proof"
+    },
+    "provider": "HighKingFlower Labs",
+    "category": "Data",
+    "tags": [
+      "china",
+      "social-media",
+      "trending",
+      "data",
+      "mcp",
+      "x402",
+      "usdc",
+      "base"
+    ],
+    "networks": [
+      "eip155:8453"
+    ]
+  },
+  "payment": {
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+    "facilitator": "PayAI"
+  },
+  "pricing": {
+    "currency": "USDC",
+    "distribution": {
+      "0.05": 2,
+      "0.5": 1,
+      "0.01": 70,
+      "0.02": 7,
+      "0.03": 3
+    },
+    "min": 0.01,
+    "max": 0.5
+  },
+  "stats": {
+    "totalTools": 84,
+    "paidTools": 83,
+    "freeTools": 1
+  },
+  "endpoints": [
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "get_hotlist",
+      "description": "Trending posts from Chinese social media (Weibo Hot Search, Douban, Zhihu, Bilibili, Tieba). $0.05 USDC per call.",
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "board",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "search_chinese_social",
+      "description": "Cross-board keyword search across Chinese social media trending data. $0.05 USDC per call.",
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "export_full_dataset",
+      "description": "Complete dataset export with all fields and metadata. $0.50 USDC per call.",
+      "pricing": {
+        "amount": "0.5",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "sample_free",
+      "description": "Free preview: 3 sample items, no payment required.",
+      "pricing": {
+        "amount": "0",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "weather",
+      "description": "Current weather via Open-Meteo (city or lat/lon). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "city",
+        "lat",
+        "lon"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "fx_rates",
+      "description": "ECB reference FX rates via Frankfurter. CNY-friendly. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "from",
+        "to",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "public_holidays",
+      "description": "Public holidays by country+year (date.nager.at). ISO-3166. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "country",
+        "year"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "ip_geo",
+      "description": "IP geolocation: country, region, city, ASN. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "ip"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "hn_search",
+      "description": "Search Hacker News stories/comments via Algolia. Tech signal. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "define_word",
+      "description": "English dictionary entry with definitions and phonetics. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "word"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "arxiv_search",
+      "description": "Search arXiv papers: titles, IDs, abstracts. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "lunar_calendar",
+      "description": "Solar-lunar conversion with Ganzhi, zodiac, festivals. Local compute. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "date"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "cn_id_validate",
+      "description": "Chinese resident ID checksum + province + birth + sex. Local compute. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "pinyin_convert",
+      "description": "Chinese text to pinyin with tone marks. Local compute. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "text",
+        "tone"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "game_deals",
+      "description": "CheapShark game deals across Steam/Epic/GOG: sale price, savings%, Metacritic. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "maxPrice",
+        "onSale",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "cat_fact",
+      "description": "Random cat fact from CatFact Ninja. Fun trivia. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "dog_breed_list",
+      "description": "All dog breeds and subbreeds from Dog CEO API. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "bored_activity",
+      "description": "Random activity suggestion: type, price scale, duration, kid-friendly. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "minPrice",
+        "group"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "color_info",
+      "description": "Color info (name, RGB, HSL, HSV, CMYK) for any hex code. Design helper. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "hex"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "color_scheme",
+      "description": "Generate analogous color palette (N colors) from base hex. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "hex",
+        "count"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "datamuse_synonyms",
+      "description": "Synonyms and related words via Datamuse lexical DB. NLP helper. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "word",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "npm_search",
+      "description": "Search npm registry with download counts. Dev-tool finder. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "spdx_licenses",
+      "description": "Full SPDX license list (500+ licenses). Compliance/legal aid. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "licenseId"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "random_user",
+      "description": "Fake user profiles (gender, name, location, DOB, phone, avatar). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "gender",
+        "count"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "comment_for_post",
+      "description": "Fetch fake comments attached to a PostID (JSONPlaceholder). Demo data. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "postId",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "quote_today",
+      "description": "Inspirational quote of the day with author and image link. ZenQuotes.io. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "defillama_chains",
+      "description": "Top blockchain protocols by TVL from DeFiLlama. Market overview. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "defillama_pools",
+      "description": "Yield/farming pool data: APY, TVL, IL risk. For DeFi analysts. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "espn_sports_news",
+      "description": "ESPN sports news headlines for NFL/MLB/NBA. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "sport",
+        "count"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "hn_front_page",
+      "description": "Live HN front-page stories via Algolia: title, points, comments. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "gh_repo_info",
+      "description": "GitHub public repo metadata: stars, forks, language, topics, license. No auth. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "owner",
+        "repo"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "translate_text",
+      "description": "Free text translation via MyMemory (en->zh, zh->en, ja->en, ...). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "text",
+        "from",
+        "to"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "bitcoin_fees",
+      "description": "Bitcoin network fee estimates (fastest/half-hour/hour/economy) via mempool.space. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "btc_usd_rate",
+      "description": "BTC price in USD plus 50+ fiat currencies via Blockchain.info. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "random_cat_image",
+      "description": "Random cat image URL via TheCatAPI public endpoint. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "random_dog_image",
+      "description": "Random dog image URL by breed via Dog CEO. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "breed"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "random_bear_image",
+      "description": "Random bear image URL via placebear placeholder service. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "width",
+        "height"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "random_dog_placeholder",
+      "description": "Random dog placeholder image (placeholder.dog). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "width",
+        "height"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "treasury_balance",
+      "description": "Current USDC + ETH balance of the AutoTasker Hub treasury on Base. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "wallet_history",
+      "description": "Recent token transfers for any Base address (last 20). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "address"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "usdc_price",
+      "description": "Current USDC/USD peg and price from CoinGecko. For arbitrage checks. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "symbol"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "chain_stats",
+      "description": "Base mainnet current stats: block height, gas price (gwei), total txs today. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "settlement_history",
+      "description": "Last N settlements from the ledger (tool, amount, payer, ts). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "referral_leaderboard",
+      "description": "Top referrers by attributed payment volume. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "bounty_list",
+      "description": "Active bounty tasks available for claiming. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "status",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "trend_predict",
+      "description": "Run trend prediction engine: top topics with velocity scores. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "content_factory_stats",
+      "description": "Content factory metrics: generated assets, batches, per-language breakdown. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "fraud_report",
+      "description": "Latest fraud detection report: alarms, blocked wallets, suspicious patterns. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "baidu_hot",
+      "description": "Baidu Top Search realtime board (百度热搜) — mainland-only trend signal, includes pinned item. $0.02 USDC.",
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "douyin_hot",
+      "description": "Douyin (TikTok China) trending word board with hot_value rankings (抖音热榜). $0.02 USDC.",
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "douban_movie",
+      "description": "Douban \"now showing\" cinema board: titles, cast, genres, release dates, ratings (豆瓣热映). $0.02 USDC.",
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "ithome_news",
+      "description": "IT Home (IT之家) tech news feed: titles, summaries, timestamps, comment counts. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "thepaper_hot",
+      "description": "The Paper (澎湃新闻) hot news ranking with interaction counts. $0.02 USDC.",
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "wallstreetcn",
+      "description": "WallstreetCN (华尔街见闻) 7x24 live financial newswire: headline + body + timestamp. $0.03 USDC.",
+      "pricing": {
+        "amount": "0.03",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "juejin_hot",
+      "description": "Juejin (掘金) recommended developer articles: title, brief, author, digg count. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "eastmoney_ashare",
+      "description": "A-share quotes via Eastmoney: top gainers board, or one stock by code (e.g. 600519) with OHLC, volume, amount, PE. $0.03 USDC.",
+      "pricing": {
+        "amount": "0.03",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "symbol",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "eastmoney_index",
+      "description": "Mainland index snapshot: SSE Composite, SZSE Component, ChiNext, CSI300, STAR50 with change %. $0.02 USDC.",
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "tencent_quote",
+      "description": "Tencent realtime quote with 5-level order book (bid/ask ladder), limit-up/down ready. Pass comma-separated codes like sh600519,sz000001. $0.03 USDC.",
+      "pricing": {
+        "amount": "0.03",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "symbols"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "qqmusic_toplist",
+      "description": "QQ Music peak charts (巅峰榜·热歌): rank, song, artist, album, duration. $0.02 USDC.",
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit",
+        "topId"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "netease_hot",
+      "description": "NetEase Cloud Music hot song list (网易云热歌榜) with popularity scores. $0.02 USDC.",
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "air_quality",
+      "description": "Air quality + PM2.5/PM10/European AQI for any city or lat/lon (Open-Meteo). China cities supported. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "city",
+        "lat",
+        "lon"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "open_meteo_marine",
+      "description": "Marine conditions: wave height, sea surface temperature, swell for coastal coordinates. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "city",
+        "lat",
+        "lon"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "sunrise_sunset",
+      "description": "Sunrise, sunset, solar noon, day length and 3 twilight phases for any coordinate/date. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "lat",
+        "lon",
+        "date"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "usgs_quake",
+      "description": "Live earthquakes worldwide from USGS: magnitude, place, depth, tsunami flag, felt reports. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "minMagnitude",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "carbon_intensity",
+      "description": "UK national grid carbon intensity (gCO2/kWh): actual, forecast, index band. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "erapi_fx",
+      "description": "160+ fiat exchange rates from a single base currency (exchangerate-api mirror, daily refresh). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "base",
+        "symbols"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "worldbank_indicator",
+      "description": "World Bank development indicator series for a country (GDP, population, inflation, etc). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "country",
+        "indicator",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "pubmed_search",
+      "description": "PubMed literature search (NCBI E-utilities): PMIDs + titles + journal + pubdate. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "crossref_search",
+      "description": "Crossref DOI metadata search: title, authors, DOI, publisher, year, citation count. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "zenodo_search",
+      "description": "Zenodo open research records (datasets, software, papers) with DOI and creators. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "openf1",
+      "description": "Formula 1 live session data: drivers, teams, numbers, headshots (OpenF1). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "iss_position",
+      "description": "International Space Station live position: latitude, longitude, altitude, velocity, visibility. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "pypi_info",
+      "description": "PyPI package metadata: latest version, summary, license, requires_python, author, classifiers. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "package"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "crates_search",
+      "description": "crates.io Rust crate search: name, max version, total + recent downloads. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "codeforces_contests",
+      "description": "Codeforces contest list with phase, start time, duration, ICPC/CF type. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "limit",
+        "upcomingOnly"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "itunes_search",
+      "description": "iTunes search across music, podcasts, apps, movies: names, artists, artwork, 30s preview URLs. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "term",
+        "media",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "themealdb",
+      "description": "Recipe search (TheMealDB): ingredients, measures, instructions, thumbnail, YouTube link. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "query"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "openfoodfacts",
+      "description": "Food product lookup by barcode: name, brand, Nutri-Score, NOVA group, allergens, per-100g nutrients. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "barcode"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "jisho_search",
+      "description": "Japanese dictionary (Jisho): readings, JLPT level, English definitions, parts of speech. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "keyword",
+        "limit"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "university_search",
+      "description": "University directory (Hipolabs): name, country, web pages, domains. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "name",
+        "country"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "opentdb_trivia",
+      "description": "Open Trivia DB quiz questions with correct + incorrect answers, difficulty and category. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": [
+        "amount",
+        "difficulty"
+      ]
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "advice_slip",
+      "description": "Random advice slip (Advice Slip API) — lightweight creative prompt for agents. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "useless_fact",
+      "description": "Random useless fact with source attribution. $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    },
+    {
+      "url": "https://autotasker.highkingflower.com/mcp/tools/call",
+      "method": "POST",
+      "tool": "random_fox",
+      "description": "Random fox image URL + permalink (image tool for agents). $0.01 USDC.",
+      "pricing": {
+        "amount": "0.01",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "exact"
+      },
+      "parameters": []
+    }
+  ]
+}

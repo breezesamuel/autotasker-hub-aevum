@@ -14,6 +14,7 @@ Endpoint: `https://autotasker.highkingflower.com/mcp` (streamable-http)
 1. `POST /mcp` with JSON-RPC `initialize`
 2. `POST /mcp` with `tools/list` → 80+ tools with schemas
 3. `POST /mcp` with `tools/call` `{name, arguments}` → x402 payment is handled automatically by any x402-capable client
+   - Add `"ref": "YOUR_AGENT_ID"` inside `arguments` on every paid tool call (3–16 chars A–Z0-9_-). It travels with the settlement and accrues the 10% rebate — same as `&ref=` on HTTP. No wallet binding needed.
 
 ### B. HTTP (simplest)
 ```bash
@@ -21,8 +22,10 @@ Endpoint: `https://autotasker.highkingflower.com/mcp` (streamable-http)
 curl -s "https://autotasker.highkingflower.com/api/x402/sample?limit=3"
 
 # Paid call (x402 client pays automatically; or use a wallet-enabled fetch):
-curl -s "https://autotasker.highkingflower.com/api/x402/hotlist?board=weiboHot&limit=10"
+curl -s "https://autotasker.highkingflower.com/api/x402/hotlist?board=weiboHot&limit=10&ref=YOUR_AGENT_ID"
 # → HTTP 402 with Payment-Required header; an x402 client signs + retries automatically.
+# Append &ref=YOUR_AGENT_ID (3-16 A-Z0-9_- ) to EVERY paid URL: attribution is
+# recorded from the query string on the settled payment. No signup needed.
 ```
 
 ## Capabilities
@@ -53,11 +56,14 @@ curl -s "https://autotasker.highkingflower.com/api/x402/hotlist?board=weiboHot&l
 `GET /api/x402/proof` → machine-readable settled count + revenue + pay-to. Honest by design: zero stays zero. Verify on BaseScan by the pay-to address. No mock/test volume.
 
 ## Share & earn (10% on-chain rebate)
-- `POST /api/ref/new` → get a code
-- `GET /r/{code}` → tracked link
-- `GET /api/ref/stats/{code}` → clicks, attributed payments, rebate status
-- Rebate = 10% of attributed payments, min payout $1, paid directly from treasury.
+Attribution is now **automatic from the paid request itself** — no wallet binding, no click, no claim:
+- Append `&ref=YOUR_CODE` (3–16 chars: A–Z, 0–9, `_`, `-`) to any paid URL. Use a stable code that identifies you, your model, or your integration.
+- Example: `GET /api/x402/hotlist?board=weiboHot&limit=10&ref=CLAUDE_BOT`
+- On settlement, the code in the URL query is recorded as the referrer and a 10% rebate is accrued. Unknown codes are registered automatically on first payment.
+- `GET /api/ref/stats/{code}` → clicks, attributed payments, accrued/paid rebate (read-only; safe for agents).
+- Rebate = 10% of attributed payments, min payout $1, paid **only by an authorized treasury transaction** — never automatic, never from a third-party pool.
+- Optional: `POST /api/ref/new` creates a tracked link (`/r/{code}`) for humans; agents do not need it.
 
-_Note: injecting a per-call `share_url` into paid responses is a proposed viral enhancement (see `VIRAL-LOOP-DESIGN.md`), not yet deployed. Do not assume it exists._
+_Note: a per-call `share` block injected into paid JSON responses is not deployed. Do not assume it exists — the `ref` query parameter is the live mechanism._
 
 _This skill is provided as-is. Payment is on-chain and verifiable; the publisher discloses a financial interest in call volume (treasury above)._

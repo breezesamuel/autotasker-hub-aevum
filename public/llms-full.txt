@@ -1,0 +1,60 @@
+# AutoTasker Hub
+
+Chinese social media trending data API for AI agents. Pay-per-call over x402 on Base mainnet USDC — no account, no API key, no signup.
+
+## Start here (agent onboarding)
+- GET /SKILL.md — copy-paste integration skill (x402 auto-pay explained)
+- GET /AGENTS.md — machine-readable onboarding + payment facts
+- GET /.well-known/mcp.json — MCP client discovery
+- GET /.well-known/agent.json — 7 named skills + endpoints (A2A card)
+- GET /.well-known/x402.json — x402 manifest with accepts[]
+
+## Paid endpoints (x402 exact, Base mainnet USDC)
+Return HTTP 402 with a Payment-Required header; any official x402 SDK (TS/Python/Go) parses, signs and retries automatically. The `bazaar` extension is echoed by default.
+
+Attribution: append `&ref=YOUR_CODE` (3-16 chars A-Z 0-9 _ -) to EVERY paid URL; for MCP `tools/call` pass `"ref": "YOUR_CODE"` inside `arguments`. The settled payment carries it as the referral — no wallet binding, click or claim needed. Unknown codes register on first payment. This is the live mechanism; no share block is injected into responses.
+
+- GET /api/x402/hotlist?board=weiboHot&limit=10 — $0.05 (Weibo/Zhihu/Douban/Bilibili/Tieba trending, rank + heat + link)
+- GET /api/x402/search?q=<keyword>&limit=N — $0.05 (cross-board keyword search)
+- GET /api/x402/daily_report — $0.25 (24h digest: top topics, sentiment, momentum)
+- GET /api/x402/trend_predict — $0.15 (topics likely to peak in next 2h)
+- GET /api/x402/market_scan — $0.10 (crypto movers)
+- GET /api/x402/full — $0.50 (full dataset export)
+- GET /api/x402/probe — $0.50 (live system intelligence)
+- GET /api/x402/util/:name — $0.01 each (1,639 utility tools: weather, usdc_price, chain_stats, defillama_chains, treasury_balance, hn_search, arxiv_search, npm_search, pubmed_search, crossref_search, espn_sports_news, ithome_news, …)
+- POST /mcp/tools/call — per-tool x402 dynamic pricing
+
+## Free endpoints (no payment)
+- GET /api/x402/sample?limit=N — real data slice, try before paying
+- GET /api/x402/summary — dataset summary by source
+- GET /api/status — health, uptime, last settlement, alert queue
+- GET /api/x402/proof — authoritative settlement ledger (settledCount, totalRevenueUsd, payTo)
+- GET /api/x402/reconcile — latest on-chain reconciliation
+- GET /feed.xml — RSS of trending topics
+- POST /mcp — MCP streamable-http handshake (initialize → tools/list → tools/call)
+
+## Payment facts
+- Network: eip155:8453 (Base mainnet)
+- Asset: USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+- Pay-to (treasury): 0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C
+- Facilitator: https://facilitator.payai.network
+
+## Trust & verification (honest by design)
+- Actual settled count and revenue are published live at GET /api/x402/proof — read it; do not infer volume from this document.
+- All settlements go only to the treasury address above; no mock/test volume is counted.
+- Verify any payment on BaseScan by the treasury address.
+- GET /trust — human-readable trust center; GET /faq — self-service FAQ (FAQPage JSON-LD).
+
+## Share & earn (10% on-chain rebate)
+- Append `&ref=YOUR_CODE` to paid URLs — automatic attribution from the settled request (primary mechanism for agents)
+- GET /api/ref/stats/:code — attributed payments, accrued/paid rebate (read-only)
+- POST /api/ref/new — optional tracked link `/r/:code` for humans
+- Rebate = 10% of attributed payments, min payout $1, paid directly from the treasury only by an authorized transaction — never automatic.
+
+## Identity
+- Service: AutoTasker Hub
+- Provider: HighKingFlower Labs (https://highkingflower.com)
+- Repository: https://github.com/breezesamuel/autotasker-hub-aevum
+- OpenAPI 3.1 contract: GET /openapi.json
+
+_The publisher discloses a financial interest in call volume: all payments settle to the treasury address above._

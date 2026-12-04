@@ -1,0 +1,20 @@
+﻿const BASE='https://facilitator.payai.network';
+const KEY='0x'+require('crypto').randomBytes(32).toString('hex');
+(async()=>{
+  const resourceUrl='https://autotasker.highkingflower.com/api/x402/hotlist';
+  const resp=await fetch(resourceUrl,{headers:{'user-agent':'bazaar-verify-refresh/1.0'}});
+  const prHeader=resp.headers.get('payment-required');
+  const paymentRequired=JSON.parse(Buffer.from(prHeader,'base64').toString('utf8'));
+  console.log('serviceName:',paymentRequired.resource?.serviceName);
+  const {x402Client}=require('@x402/core/client');
+  const {registerExactEvmScheme}=require('@x402/evm/exact/client');
+  const {privateKeyToAccount}=require('viem/accounts');
+  const account=privateKeyToAccount(KEY);
+  const client=new x402Client();
+  registerExactEvmScheme(client,{signer:account,networks:['eip155:8453']});
+  const payload=await client.createPaymentPayload(paymentRequired);
+  const verifyBody={x402Version:payload.x402Version||paymentRequired.x402Version||1,paymentPayload:payload,paymentRequirements:payload.accepted||(paymentRequired.accepts&&paymentRequired.accepts[0])};
+  const vr=await fetch(BASE+'/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(verifyBody)});
+  console.log('/verify status:',vr.status);
+  console.log('/verify body:',(await vr.text()).slice(0,500));
+})().catch(e=>{console.error('ERR',e.message);process.exit(1)});

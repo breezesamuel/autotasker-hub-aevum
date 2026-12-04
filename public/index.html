@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutoTasker Hub — Machine-Payable Data API</title>
-  <meta name="description" content="Real-time China public data API payable by AI agents via x402 USDC on Base. Trending lists, price intelligence, keyword search. $0.05/call.">
+  <title>AutoTasker Hub — Machine-Payable Data API (x402 / Base USDC)</title>
+  <meta name="description" content="Real-time China trending + 80 utility data endpoints for AI agents. Pay per call in USDC on Base via x402. No account, no API key, no signup.">
   <meta property="og:title" content="AutoTasker Hub — Pay-per-call Data API for AI Agents">
-  <meta property="og:description" content="242 rows across 9 Chinese public boards. Machine-payable via x402. Score 100/100 on health checks.">
+  <meta property="og:description" content="Real-time China trending + 80 utility tools. x402 / Base mainnet USDC. No account, no API key.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://autotasker-hub.vercel.app">
+  <meta property="og:url" content="https://autotasker.highkingflower.com/">
+  <link rel="canonical" href="https://autotasker.highkingflower.com/">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0f; color: #e0e0e0; line-height: 1.6; }
@@ -41,7 +42,7 @@
     pre { background: #0d0d14; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; color: #8af; }
     code { font-family: 'Fira Code', monospace; }
     .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
-    .feature { background: #14141f; border: 1px solid #2a2a3e; border-radius: 8px; padding: 1rem; }
+    .feature { background: #14141f; border: 1px solid #2a2a3e; border-radius: 12px; padding: 1rem; }
     .feature h3 { color: #667eea; margin-bottom: 0.5rem; }
     .feature p { color: #888; font-size: 0.9rem; }
     .footer { text-align: center; padding: 3rem 0; color: #555; font-size: 0.85rem; border-top: 1px solid #1e1e2e; margin-top: 3rem; }
@@ -51,168 +52,149 @@
 </head>
 <body>
   <div class="container">
-    <!-- Hero -->
     <div class="hero">
       <div>
-        <span class="badge badge-green">✓ x402 Score 100/100</span>
-        <span class="badge badge-blue">Live on Base + QDay Testnet</span>
-        <span class="badge badge-purple">Aevum Challenge Entry</span>
+        <span class="badge badge-green">x402 · Base mainnet USDC</span>
+        <span class="badge badge-blue">No account · No API key · No signup</span>
+        <span class="badge badge-purple">MCP + HTTP</span>
       </div>
       <h1>AutoTasker Hub</h1>
-      <p class="tagline">Machine-Payable Public Data API for AI Agents<br>
-      Real-time China trending lists × Blockchain settlement</p>
-      
-      <div class="stat-row">
-        <div class="stat"><div class="stat-value">242</div><div class="stat-label">Rows Across 9 Boards</div></div>
-        <div class="stat"><div class="stat-value">$0.05</div><div class="stat-label">Per Call (min)</div></div>
-        <div class="stat"><div class="stat-value">100</div><div class="stat-label">Health Score</div></div>
-        <div class="stat"><div class="stat-value">120+</div><div class="stat-label">Active Agents</div></div>
-      </div>
-      
+      <p class="tagline">Machine-payable public data for AI agents<br>
+      Real-time China trending lists + 80 utility tools · pay per call</p>
+
       <div class="cta-buttons">
-        <a href="https://github.com/breezesamuel/autotasker-hub-aevum" class="btn btn-primary">View Source Code</a>
+        <a href="/SKILL.md" class="btn btn-primary">Agent Quick Start</a>
         <a href="/api/x402/sample?limit=5" class="btn btn-secondary">Try Free Sample</a>
-        <a href="#pricing" class="btn btn-secondary">See Pricing</a>
+        <a href="/llms.txt" class="btn btn-secondary">Full API Catalog</a>
       </div>
+      <p style="margin-top:1rem;color:#666;font-size:0.85rem;">Every call settles on-chain. Verify real revenue at <a href="/api/x402/proof">/api/x402/proof</a>.</p>
     </div>
-    
-    <!-- How It Works -->
+
     <div class="section">
       <h2>How It Works</h2>
       <div class="card">
         <ol style="padding-left: 1.5rem;">
-          <li><strong>Register</strong> — POST /api/agents/register with your wallet address → get API key + referral code</li>
-          <li><strong>Query</strong> — Call any endpoint (hotlist, search, price, full) with your X-Agent-Key header</li>
-          <li><strong>Pay</strong> — First call returns 402 with x402 payment requirements → sign EIP-712 signature</li>
-          <li><strong>Receive</strong> — AgentPay settles payment → you get data + transaction hash</li>
-          <li><strong>Earn</strong> — Share your referral code → earn 10% of referred agents' spending</li>
+          <li><strong>Pick a tool</strong> — 9 Chinese trending boards, cross-board search, or 80 utility tools (weather, crypto price, chain stats, web/news search).</li>
+          <li><strong>Call the endpoint</strong> — plain HTTP GET or MCP <code>tools/call</code>. No registration, no key.</li>
+          <li><strong>Auto-pay via x402</strong> — the first call returns HTTP 402; any official x402 SDK signs and retries automatically. Settlement is USDC on Base mainnet.</li>
+          <li><strong>Receive data</strong> — structured JSON with source attribution, plus an on-chain receipt you can verify on BaseScan.</li>
         </ol>
       </div>
     </div>
-    
-    <!-- Pricing -->
+
     <div class="section" id="pricing">
-      <h2>Pricing</h2>
+      <h2>Pricing (per call, USDC on Base)</h2>
       <div class="pricing-grid">
         <div class="price-card">
-          <h3>🔥 Hotlist</h3>
+          <h3>Hotlist</h3>
           <div class="price">$0.05</div>
           <div class="desc">Trending snapshots from 9 boards</div>
         </div>
         <div class="price-card">
-          <h3>🔍 Search</h3>
+          <h3>Search</h3>
           <div class="price">$0.05</div>
           <div class="desc">Cross-board keyword search</div>
         </div>
         <div class="price-card">
-          <h3>💰 Price Intel</h3>
-          <div class="price">$0.10</div>
-          <div class="desc">Deal &amp; pricing intelligence</div>
+          <h3>Utility tools</h3>
+          <div class="price">$0.01</div>
+          <div class="desc">Weather, prices, chain stats, search &amp; more</div>
         </div>
         <div class="price-card">
-          <h3>📦 Full Export</h3>
+          <h3>Full export</h3>
           <div class="price">$0.50</div>
-          <div class="desc">Complete dataset (242 rows)</div>
+          <div class="desc">Complete dataset</div>
         </div>
       </div>
       <p style="margin-top:1rem;color:#888;font-size:0.9rem;">
-        Free sample: <code>GET /api/x402/sample?limit=5</code> · All payments in USDC on Base via x402
+        Free to try: <code>GET /api/x402/sample?limit=5</code> · Full catalog: <code>/llms.txt</code>
       </p>
     </div>
-    
-    <!-- Features -->
+
     <div class="section">
       <h2>Why AutoTasker Hub?</h2>
       <div class="features">
         <div class="feature">
-          <h3>⚡ Machine-Payable</h3>
-          <p>Built for AI agents — no human approval needed. Sign once, pay automatically.</p>
+          <h3>Zero friction</h3>
+          <p>No account, no API key, no email. An x402-capable agent can start paying on the first call.</p>
         </div>
         <div class="feature">
-          <h3>🔒 Verifiable</h3>
-          <p>Every transaction recorded on-chain. Full audit trail on BaseScan.</p>
+          <h3>Machine-native</h3>
+          <p>MCP <code>tools/list</code> + HTTP. Full <code>bazaar</code> input/output schema on every 402 challenge.</p>
         </div>
         <div class="feature">
-          <h3>💸 Referral Program</h3>
-          <p>Earn 10% commission on every agent you refer. Viral growth engine.</p>
+          <h3>Verifiable revenue</h3>
+          <p>Settlement goes only to the published treasury. Check the live ledger at <code>/api/x402/proof</code>.</p>
         </div>
         <div class="feature">
-          <h3>📊 Real Data</h3>
-          <p>Scraped from Baidu, Toutiao, Douban, SMZDM — not synthesized or fake.</p>
+          <h3>Real data</h3>
+          <p>Sourced from public boards and public data providers — rank, heat, links and timestamps, not synthesized.</p>
         </div>
         <div class="feature">
-          <h3>🌐 Multi-Chain</h3>
-          <p>Base mainnet for production, QDay Aevum testnet for hackathon demo.</p>
+          <h3>Low cost, on-chain</h3>
+          <p>$0.01 utility calls, $0.05 core calls. Base mainnet USDC, PayAI facilitator.</p>
         </div>
         <div class="feature">
-          <h3>🆓 Free Tier</h3>
-          <p>10 free calls/day per agent. No credit card required to start.</p>
+          <h3>Share &amp; earn</h3>
+          <p>10% on-chain rebate on attributed payments, paid from the treasury. See <code>/SKILL.md</code>.</p>
         </div>
       </div>
     </div>
-    
-    <!-- Quick Start -->
+
     <div class="section">
       <h2>Quick Start</h2>
-      <pre><code># 1. Register an agent
-curl -X POST https://autotasker-hub.vercel.app/api/agents/register \
-  -H "Content-Type: application/json" \
-  -d '{"name":"my-agent","wallet":"0x..."}'
+      <pre><code># Try it free first (no payment)
+curl -s "https://autotasker.highkingflower.com/api/x402/sample?limit=3"
 
-# 2. Get your API key and referral code
-# Response: { apiKey: "sk-...", referralCode: "AT-XXXX" }
+# Paid call — an x402 client signs + retries automatically
+curl -s "https://autotasker.highkingflower.com/api/x402/hotlist?board=weiboHot&amp;limit=10"
 
-# 3. Query hotlist (free tier: 10 calls/day)
-curl https://autotasker-hub.vercel.app/api/x402/hotlist?limit=10 \
-  -H "X-Agent-Key: sk-..."
-
-# 4. Earn commissions by sharing your referral code
-# Every agent who signs up with your code earns you 10% of their spend</code></pre>
+# Or read the full agent onboarding
+curl -s "https://autotasker.highkingflower.com/SKILL.md"</code></pre>
     </div>
-    
-    <!-- Stats -->
+
     <div class="section">
-      <h2>Live Stats</h2>
+      <h2>Live settlement ledger</h2>
       <div class="card" id="liveStats">
-        <p>Loading...</p>
+        <p>Loading…</p>
       </div>
+      <p style="margin-top:0.5rem;color:#666;font-size:0.85rem;">Honest by design: zero stays zero. Source of truth is <a href="/api/x402/proof">/api/x402/proof</a>.</p>
     </div>
-    
-    <!-- Links -->
+
     <div class="section">
       <h2>Links</h2>
       <ul style="padding-left: 1.5rem; color: #aaa;">
+        <li><a href="/SKILL.md">Agent Skill (start here)</a></li>
+        <li><a href="/llms.txt">Full API Catalog</a></li>
+        <li><a href="/AGENTS.md">AGENTS.md</a></li>
+        <li><a href="/.well-known/mcp.json">MCP Discovery</a></li>
+        <li><a href="/api/x402/proof">On-chain Settlement Proof</a></li>
+        <li><a href="/trust">Trust Center</a> · <a href="/faq">FAQ</a></li>
         <li><a href="https://github.com/breezesamuel/autotasker-hub-aevum">GitHub Repository</a></li>
-        <li><a href="https://autotasker-hub.vercel.app/api/x402/pricing">Pricing API</a></li>
-        <li><a href="https://autotasker-hub.vercel.app/api/x402/sample?limit=5">Free Sample</a></li>
-        <li><a href="https://x402-agent-pay.com/facilitator/report?url=https://autotasker-hub.vercel.app/api/x402/hotlist">Health Report</a></li>
-        <li><a href="https://dorahacks.io/hackathon/qday">Aevum Challenge Submission</a></li>
-        <li><a href="https://discord.gg/bYPhjmrSfK">QDay Discord</a></li>
       </ul>
     </div>
-    
+
     <div class="footer">
-      <p>AutoTasker Hub · Machine-Payable Data Infrastructure</p>
-      <p>Built for the <a href="https://dorahacks.io/hackathon/qday">Aevum Builder Challenge #1</a> · x402 Protocol · AgentPay Facilitator</p>
-      <p style="margin-top:1rem;">© 2026 AutoTasker Hub. MIT License.</p>
+      <p>AutoTasker Hub · Machine-payable data, settled on-chain.</p>
+      <p>x402 protocol · Base mainnet USDC · <a href="https://facilitator.payai.network">PayAI facilitator</a></p>
+      <p style="margin-top:1rem;">The publisher discloses a financial interest in call volume: all payments settle to the treasury published in <code>/api/x402/proof</code>.</p>
     </div>
   </div>
-  
+
   <script>
-    // Load live stats
-    fetch('/api/status')
+    fetch('/api/x402/proof')
       .then(r => r.json())
       .then(data => {
         document.getElementById('liveStats').innerHTML = `
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;text-align:center;">
-            <div><div style="font-size:2rem;font-weight:700;color:#667eea;">${data.totalAgents}</div><div style="color:#888;font-size:0.85rem;">Total Agents</div></div>
-            <div><div style="font-size:2rem;font-weight:700;color:#22c55e;">${data.totalPayments}</div><div style="color:#888;font-size:0.85rem;">Payments Made</div></div>
-            <div><div style="font-size:2rem;font-weight:700;color:#f59e0b;">$${data.totalRevenueUsd}</div><div style="color:#888;font-size:0.85rem;">Revenue Tracked</div></div>
-            <div><div style="font-size:2rem;font-weight:700;color:#8b5cf6;">${data.x402Score}/100</div><div style="color:#888;font-size:0.85rem;">Health Score</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:#22c55e;">${data.settledCount ?? '—'}</div><div style="color:#888;font-size:0.85rem;">Settled calls</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:#f59e0b;">$${data.totalRevenueUsd ?? '—'}</div><div style="color:#888;font-size:0.85rem;">Revenue to date</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:#8b5cf6;">Base</div><div style="color:#888;font-size:0.85rem;">Settlement network</div></div>
+            <div><div style="font-size:2rem;font-weight:700;color:#667eea;">USDC</div><div style="color:#888;font-size:0.85rem;">Settlement asset</div></div>
           </div>`;
       })
       .catch(() => {
-        document.getElementById('liveStats').innerHTML = '<p style="color:#666;">Stats will appear once deployed to Vercel</p>';
+        document.getElementById('liveStats').innerHTML = '<p style="color:#666;">Ledger unavailable — see <a href="/api/x402/proof">/api/x402/proof</a>.</p>';
       });
   </script>
 </body>

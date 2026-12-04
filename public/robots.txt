@@ -1,9 +1,21 @@
 User-agent: *
 Allow: /
-Allow: /trending
-Allow: /offer.html
-Disallow: /api/
+
+# AI / agent discovery surfaces must be crawlable
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /SKILL.md
+Allow: /AGENTS.md
+Allow: /.well-known/
+Allow: /openapi.json
+Allow: /feed.xml
+Allow: /api/x402/proof
+Allow: /api/x402/sample
+Allow: /api/x402/summary
+
+# Private / stateful paths stay disallowed
 Disallow: /r/
+Disallow: /api/ref/claim
 Disallow: /mcp
 
 Sitemap: https://autotasker.highkingflower.com/sitemap.xml

@@ -211,10 +211,14 @@ what makes a $0.05 API call non-absurd on chain.
 - **AgentPay payee #3 is still `held`**, so no referral payouts have been made
   through that rail. The on-chain rail is unaffected — it settles directly.
 - Directory listing on agentpaystore.com is pending review.
-- **Realized revenue: $0.00.** The Year-1 ≈ $2.6M / Year-3 ≈ $12M figures in
-  `docs/` are a spreadsheet model over assumed flow volumes, not income. The
-  $2.05 of tUSD8 moved on chain is a testnet token with no market value: it
-  proves the rail, it is not income.
+- **Realized revenue on the Aevum testnet rail: $0.00.** The Year-1 ≈ $2.6M /
+  Year-3 ≈ $12M figures in `docs/` are a spreadsheet model over assumed flow
+  volumes, not income. The $2.05 of tUSD8 moved on chain is a testnet token with
+  no market value: it proves the rail, it is not income.
+  - **Separately**, the production Base-mainnet service
+    (`https://autotasker.highkingflower.com`) has real USDC settlements — see
+    §8 and `GET /api/x402/proof`. Those are the only figures that count as
+    realized income; they are never conflated with this testnet rail.
 
 **History worth knowing**
 
@@ -258,15 +262,32 @@ sdk/                       TypeScript client
 public/index.html          demo dashboard
 ```
 
-## 8. Links
+## 8. Live production — verified x402 settlement (Base mainnet)
+
+The production service is `https://autotasker.highkingflower.com` (the Vercel
+URLs above are the historical Aevum-testnet instance). Real USDC settlements on
+Base are reported honestly by `GET /api/x402/proof` — never by the modeled
+figures elsewhere in this repo.
+
+- **PayAPI Market — verified listing**: https://payapi.market/api/autotasker-hub-china-social-data-x402-api
+  - Settled + verified payment badge on the `hotlist` route (HTTP 200, real
+    structured Weibo hotlist data). Discovery for agents: https://payapi.market/mcp
+  - Claude Desktop / Cursor MCP config: `{"mcpServers":{"payapi":{"url":"https://payapi.market/mcp"}}}`
+- **Settlement proof**: https://autotasker.highkingflower.com/api/x402/proof
+  - Pay-to (sole treasury): `0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C` on Base (eip155:8453), USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`.
+  - Retired addresses `0xFC24…75BB3`, `0x367F…1a03`, `0x6350…dc38` are never used.
+
+## 9. Links
 
 | Resource | URL |
 |---|---|
-| API root | https://autotasker-hub.vercel.app |
-| Facilitator report | https://x402-agent-pay.com/facilitator/report?url=https://autotasker-hub.vercel.app/api/x402/hotlist |
-| Free sample | https://autotasker-hub.vercel.app/api/x402/sample?limit=5 |
+| Production API | https://autotasker.highkingflower.com |
+| Production settlement proof | https://autotasker.highkingflower.com/api/x402/proof |
+| **PayAPI Market verified listing** | https://payapi.market/api/autotasker-hub-china-social-data-x402-api |
+| Agent discovery (PayAPI MCP) | https://payapi.market/mcp |
+| Free sample | https://autotasker.highkingflower.com/api/x402/sample?limit=5 |
 | GitHub | https://github.com/breezesamuel/autotasker-hub-aevum |
-| Chain | QDay Aevum Testnet, chainId 44005, RPC `https://rpc-test.qday.info` |
+| Historical testnet chain | QDay Aevum Testnet, chainId 44005, RPC `https://rpc-test.qday.info` |
 
 ## License
 

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.highkingflower/autotasker",
+  "title": "AutoTasker Hub — China Social Data API",
+  "description": "Real-time Chinese social media trending data for AI agents. x402 USDC settlement on Base mainnet.",
+  "version": "5.0.0",
+  "repository": {
+    "url": "https://github.com/breezesamuel/autotasker-hub-aevum",
+    "source": "github"
+  },
+  "websiteUrl": "https://autotasker.highkingflower.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://autotasker.highkingflower.com/mcp",
+      "headers": [
+        {
+          "name": "MCP-Protocol-Version",
+          "description": "Required: MCP protocol version"
+        }
+      ]
+    }
+  ],
+  "tags": ["data", "china", "social-media", "trending", "x402", "usdc", "base"]
+}

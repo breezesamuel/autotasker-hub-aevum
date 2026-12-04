@@ -30,7 +30,9 @@ const HEARTBEAT = path.join(DATA, 'revenue-guard-heartbeat.json');
 const LOG = path.join(DATA, 'revenue-guard.log');
 const ALERT = path.join(DATA, 'revenue-guard-alert.log');
 const SERVER = path.join(REPO, 'server.js');
-const BASE = 'http://127.0.0.1:8795';
+// PRODUCTION: public host proxies to ECS Express 127.0.0.1:8795 (authoritative ledger).
+// The local 127.0.0.1:8795 is a separate v5 dev instance with its own empty ledger — do NOT monitor it.
+const BASE = 'https://autotasker.highkingflower.com';
 const PAYTO = '0xb9a9e6d9c4ad1635aa685bba2e235a515a94773c';
 const VIDEO_URL = 'https://raw.githubusercontent.com/breezesamuel/autotasker-hub-aevum/main/data/demo/autotasker-qday-demo-compressed.mp4';
 const VIDEO_DEADLINE = Date.parse('2026-12-11T08:00:00Z');
@@ -71,7 +73,8 @@ function getJSON(url, ms = 10000, opts) {
 function postJSON(url, payload, ms = 10000) {
   return new Promise((resolve) => {
     const body = JSON.stringify(payload);
-    const req = http.request(url, { method: 'POST', timeout: ms,
+    const mod = url.startsWith('https:') ? https : http;
+    const req = mod.request(url, { method: 'POST', timeout: ms,
       headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) } }, (res) => {
       let d = ''; res.on('data', c => d += c); res.on('end', () => resolve({ status: res.statusCode, body: d }));
     });
@@ -129,9 +132,9 @@ async function cycle() {
   const st = await getJSON(BASE + '/api/status');
   state.checks.server = st && st.status === 200 ? 'UP' : 'DOWN';
   if (state.checks.server === 'DOWN') {
-    alert('x402 server down -> respawning');
+    alert('production x402 down (public host) -> manual ECS restart required; local respawn attempted as fallback');
     respawnServer();
-    state.checks.server = 'RESPAWNED';
+    state.checks.server = 'DOWN-ALERTED';
   } else {
     state.checks.toolCount = st.body && st.body.toolCount;
     state.checks.payTo = st.body && st.body.payTo;
