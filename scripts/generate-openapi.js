@@ -1,0 +1,132 @@
+#!/usr/bin/env node
+/**
+ * generate-openapi.js — Auto-generate OpenAPI 3.0 spec for all x402 endpoints.
+ * Run: node scripts/generate-openapi.js > openapi-crypto.json
+ * Purpose: Agent auto-discovery + documentation + x402scan enrichment.
+ */
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+
+// Load all tool modules
+var modules = {
+  L36: require('../lib/utils-tools-level36-crypto-market'),
+  L37: require('../lib/utils-tools-level37-defillama'),
+  L38: require('../lib/utils-tools-level38-onchain'),
+  L39: require('../lib/utils-tools-level39-dex-token'),
+  L40: require('../lib/utils-tools-level40-token-security'),
+  L41: require('../lib/utils-tools-level41-hyperliquid'),
+  L42: require('../lib/utils-tools-level42-crosschain'),
+  L43: require('../lib/utils-tools-level43-prediction-markets'),
+  L44: require('../lib/utils-tools-level44-solana'),
+  L45: require('../lib/utils-tools-level45-nft'),
+};
+
+var BASE = 'https://autotasker.highkingflower.com';
+
+function buildSpec() {
+  var paths = {};
+  var categories = {};
+
+  Object.keys(modules).forEach(function(key) {
+    var mod = modules[key];
+    var tools = key === 'L36' ? mod.L36_TOOLS : key === 'L37' ? mod.L37_TOOLS :
+                key === 'L38' ? mod.L38_TOOLS : key === 'L39' ? mod.L39_TOOLS :
+                key === 'L40' ? mod.L40_TOOLS : key === 'L41' ? mod.L41_TOOLS :
+                key === 'L42' ? mod.L42_TOOLS : key === 'L43' ? mod.L43_TOOLS :
+                key === 'L44' ? mod.L44_TOOLS : mod.L45_TOOLS;
+
+    tools.forEach(function(t) {
+      var ep = '/api/x402/' + t.name;
+      var price = t._price || 0.05;
+      categories[t.name] = key;
+
+      paths[ep] = {
+        get: {
+          operationId: t.name,
+          summary: t.description.replace(/\s*\(\$[\d.]+ USDC\/call\)/, ''),
+          tags: [key],
+          parameters: buildParams(t),
+          responses: {
+            '200': {
+              description: 'Success — returns structured JSON data',
+              content: { 'application/json': { schema: { type: 'object', additionalProperties: true } } }
+            },
+            '402': {
+              description: 'Payment Required (x402 protocol)',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      accepts: { type: 'array', description: 'Payment requirements' },
+                      error: { type: 'string' }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          'x-x402': {
+            price_usd: price,
+            price_atomic: Math.round(price * 1e6),
+            network: 'eip155:8453',
+            asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+            payTo: '0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C',
+            facilitator: 'https://facilitator.payai.network'
+          }
+        }
+      };
+    });
+  });
+
+  return {
+    openapi: '3.0.3',
+    info: {
+      title: 'AutoTasker Hub — Crypto & Digital Asset Data API',
+      version: '2.0',
+      description: '78 pay-per-call x402 endpoints: 20 China data + 58 crypto/digital asset. All on Base USDC via PayAI facilitator.',
+      contact: { name: 'AutoTasker Hub', url: BASE }
+    },
+    servers: [{ url: BASE, description: 'Production (Base USDC)' }],
+    tags: [
+      { name: 'L36', description: 'Crypto Market Intelligence (CoinGecko)' },
+      { name: 'L37', description: 'DeFi Live Data (DefiLlama)' },
+      { name: 'L38', description: 'On-chain Analytics (Base RPC)' },
+      { name: 'L39', description: 'DEX & Token Data (GeckoTerminal/DEXScreener)' },
+      { name: 'L40', description: 'Token Security & Airdrop (GoPlus/Blockscout)' },
+      { name: 'L41', description: 'Hyperliquid Perpetuals' },
+      { name: 'L42', description: 'Cross-chain Bridge & L2 Data' },
+      { name: 'L43', description: 'Prediction Markets' },
+      { name: 'L44', description: 'Solana Ecosystem (Jupiter/RPC)' },
+      { name: 'L45', description: 'NFT & Collectibles Data' },
+    ],
+    paths: paths,
+    'x-stats': {
+      total_endpoints: Object.keys(paths).length,
+      categories: Object.keys(modules).length,
+      price_range: '$0.02-$0.30 USDC/call',
+      network: 'Base (eip155:8453)',
+      payment: 'x402 EIP-3009 USDC'
+    }
+  };
+}
+
+function buildParams(tool) {
+  var props = tool.inputSchema.properties || {};
+  var required = tool.inputSchema.required || [];
+  return Object.keys(props).map(function(k) {
+    var p = props[k];
+    return {
+      name: k,
+      in: 'query',
+      required: required.indexOf(k) >= 0,
+      schema: { type: p.type || 'string', description: p.description || '' },
+      example: p.default || undefined
+    };
+  });
+}
+
+var spec = buildSpec();
+console.log(JSON.stringify(spec, null, 2));
