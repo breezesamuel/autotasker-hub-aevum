@@ -34,9 +34,15 @@ for f in "${FILES[@]}"; do
   scp "$LOCAL_REPO/$f" "$SERVER:$APP_DIR/$(basename $f)"
 done
 
-# Step 2: Upload updated x402-v4.js
-echo "[2/5] Uploading updated x402-v4.js..."
+# Step 2: Upload updated x402-v4.js + mcp-discovery.js
+echo "[2/6] Uploading updated x402-v4.js + mcp-discovery.js..."
 scp "$LOCAL_REPO/lib/x402-v4.js" "$SERVER:$APP_DIR/lib/x402-v4.js"
+scp "$LOCAL_REPO/lib/mcp-discovery.js" "$SERVER:$APP_DIR/lib/mcp-discovery.js"
+
+# Step 2b: Upload discovery files (162-endpoint openapi, glama registry)
+echo "[2b/6] Uploading discovery files (openapi 162 paths + glama registry)..."
+scp "$LOCAL_REPO/openapi-full.json" "$SERVER:$APP_DIR/openapi.json"
+scp "$LOCAL_REPO/glama.json" "$SERVER:$APP_DIR/glama.json"
 
 # Step 3: Also apply the pending settlements[] fix (if not yet applied)
 echo "[3/5] Applying settlements[] fix to production x402-v4.js..."
@@ -59,26 +65,41 @@ echo "[4/5] Restarting autotasker service..."
 ssh "$SERVER" "systemctl restart autotasker && sleep 5"
 
 # Step 5: Verify
-echo "[5/5] Verifying deployment..."
+echo "[5/6] Verifying deployment..."
 ssh "$SERVER" "
 curl -sf http://localhost:8795/api/status | python3 -c \"
 import sys,json
 d=json.load(sys.stdin)
 print('  toolCount:', d.get('toolCount'))
 print('  protocol:', d.get('protocol'))
-assert d.get('toolCount',0) >= 125, 'Expected >= 125 tools, got ' + str(d.get('toolCount'))
-print('  ✅ All 34 new crypto endpoints registered')
+assert d.get('toolCount',0) >= 155, 'Expected >= 155 tools, got ' + str(d.get('toolCount'))
+print('  OK All 58 crypto endpoints registered in MCP')
+\"
+echo '  Checking discovery files...'
+python3 -c \"
+import json
+o=json.load(open('$APP_DIR/openapi.json'))
+print('  openapi paths:', len(o['paths']))
+g=json.load(open('$APP_DIR/glama.json'))
+print('  glama tools:', len(g['tools']))
+assert len(o['paths']) >= 160, 'openapi missing crypto endpoints'
 \"
 "
 
+# Step 6: Re-register on x402scan so the 58 new endpoints enter the directory
+echo "[6/6] Re-registering all endpoints on x402scan (free, no key)..."
+node "$LOCAL_REPO/scripts-prod/register-x402scan.js" || echo '  x402scan re-register via local node failed — re-run manually'
+
 echo ""
 echo "=== DEPLOYMENT COMPLETE ==="
-echo "Expected toolCount: ~131 (97 old + 34 new)"
+echo "Expected: toolCount ~155, openapi 162 paths, x402scan ~162 resources"
 echo "Verify: curl https://autotasker.highkingflower.com/api/status | grep toolCount"
 echo ""
-echo "New endpoints available at:"
-echo "  /api/x402/hl_funding_rate?symbol=BTC"
+echo "New crypto endpoint examples:"
+echo "  /api/x402/crypto_price_lookup?coins=bitcoin,ethereum"
 echo "  /api/x402/dex_trending_pools?network=base"
 echo "  /api/x402/token_security_scan?token_address=0x..."
+echo "  /api/x402/hl_funding_rate?symbol=BTC"
 echo "  /api/x402/defi_yield_search?chain=base&min_apy_pct=5"
-echo "  ...and 30 more"
+echo "  /api/x402/prediction_market_scan?sort_by=volume"
+echo "  ...and 52 more"

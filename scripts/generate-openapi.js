@@ -10,6 +10,10 @@ var fs = require('fs');
 var path = require('path');
 
 // Load all tool modules
+// Silence the tool modules' startup console.log so stdout stays pure JSON.
+// They print "[levelXX] loaded N tools" at require time — redirect to stderr.
+var _realLog = console.log;
+console.log = console.error;
 var modules = {
   L36: require('../lib/utils-tools-level36-crypto-market'),
   L37: require('../lib/utils-tools-level37-defillama'),
@@ -22,6 +26,7 @@ var modules = {
   L44: require('../lib/utils-tools-level44-solana'),
   L45: require('../lib/utils-tools-level45-nft'),
 };
+console.log = _realLog;
 
 var BASE = 'https://autotasker.highkingflower.com';
 
@@ -128,5 +133,32 @@ function buildParams(tool) {
   });
 }
 
+// Optional: merge into an existing production openapi.json (base file path as argv[2]).
+// Output path as argv[3]; defaults to stdout.
 var spec = buildSpec();
-console.log(JSON.stringify(spec, null, 2));
+var baseFile = process.argv[2];
+var outFile = process.argv[3];
+if (baseFile && fs.existsSync(baseFile)) {
+  try {
+    var base = JSON.parse(fs.readFileSync(baseFile, 'utf8'));
+    var merged = Object.assign({}, base, spec);
+    merged.paths = Object.assign({}, base.paths || {}, spec.paths);
+    merged.info = Object.assign({}, base.info, spec.info, {
+      description: (base.info && base.info.description ? base.info.description + ' | ' : '') + spec.info.description,
+    });
+    merged.tags = (base.tags || []).concat(spec.tags);
+    merged['x-stats'] = Object.assign({}, base['x-stats'], spec['x-stats'], {
+      total_endpoints: Object.keys(merged.paths).length,
+      crypto_endpoints: Object.keys(spec.paths).length,
+    });
+    spec = merged;
+    console.error('[openapi] merged base (' + Object.keys(base.paths || {}).length + ' paths) + crypto (' + Object.keys(spec.paths).length + ' new)');
+  } catch (e) { console.error('[openapi] base merge failed:', e.message); }
+}
+var out = JSON.stringify(spec, null, 2);
+if (outFile) {
+  fs.writeFileSync(outFile, out, 'utf8');
+  console.error('[openapi] wrote ' + outFile + ' (' + Object.keys(spec.paths).length + ' paths, ' + out.length + ' bytes)');
+} else {
+  console.log(out);
+}
