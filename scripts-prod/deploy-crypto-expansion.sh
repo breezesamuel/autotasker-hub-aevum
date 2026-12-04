@@ -43,6 +43,7 @@ scp "$LOCAL_REPO/lib/mcp-discovery.js" "$SERVER:$APP_DIR/lib/mcp-discovery.js"
 echo "[2b/6] Uploading discovery files (openapi 162 paths + glama registry)..."
 scp "$LOCAL_REPO/openapi-full.json" "$SERVER:$APP_DIR/openapi.json"
 scp "$LOCAL_REPO/glama.json" "$SERVER:$APP_DIR/glama.json"
+scp "$LOCAL_REPO/llms-full.txt" "$SERVER:$APP_DIR/llms.txt"
 
 # Step 3: Also apply the pending settlements[] fix (if not yet applied)
 echo "[3/5] Applying settlements[] fix to production x402-v4.js..."
@@ -84,6 +85,8 @@ g=json.load(open('$APP_DIR/glama.json'))
 print('  glama tools:', len(g['tools']))
 assert len(o['paths']) >= 160, 'openapi missing crypto endpoints'
 \"
+echo '  Checking llms.txt...'
+grep -c '/api/x402/' '$APP_DIR/llms.txt' | xargs echo '  llms endpoint lines:'
 "
 
 # Step 6: Re-register on x402scan so the 58 new endpoints enter the directory

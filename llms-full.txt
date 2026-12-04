@@ -1,0 +1,109 @@
+# AutoTasker Hub
+
+Pay-per-call data API for AI agents over the x402 protocol. 162 endpoints total:
+20 China social/trending data + 58 crypto/digital-asset data + 84 utility endpoints.
+All paid calls settle in USDC on Base mainnet (eip155:8453) via the PayAI facilitator.
+No API key, no signup — send an x402 payment signature with the request.
+
+## Discovery
+- GET /.well-known/x402 — x402 service discovery document
+- GET /.well-known/mcp.json — MCP server discovery (81 tools)
+- GET /openapi.json — OpenAPI 3.0 spec (162 endpoints)
+- POST /mcp — MCP JSON-RPC: initialize / tools/list / tools/call
+- GET /api/x402/proof — on-chain settlement proof (authoritative)
+- GET /api/status — health check
+
+## Payment
+Network: eip155:8453 (Base) · Asset: USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+PayTo: 0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C · Facilitator: https://facilitator.payai.network
+Unpaid calls return HTTP 402 with a PAYMENT-REQUIRED header. Retry with a valid PAYMENT-SIGNATURE header.
+
+## Crypto & Digital Asset Endpoints (58)
+All crypto tools are read-only metadata APIs. Prices in USDC per call.
+
+### Crypto Market Intelligence (CoinGecko)
+- GET /api/x402/crypto_price_lookup ($0.05) — [CRYPTO] Live spot prices for any token pair (CoinGecko API) | params: coins (required), vs_currency
+- GET /api/x402/crypto_market_scan ($0.10) — [CRYPTO] Top gainers/losers + volume leaders across crypto market | params: category, limit
+- GET /api/x402/crypto_portfolio_valuation ($0.05) — [CRYPTO] Value a list of token holdings in USD (live prices) | params: holdings (required)
+- GET /api/x402/crypto_dominance_index ($0.05) — [CRYPTO] Market dominance: BTC/ETH share of total market cap + top 10 distribution
+- GET /api/x402/crypto_trend_alerts ($0.15) — [CRYPTO] Detect unusual volume spikes or price moves (>5% in 24h) | params: threshold_pct
+
+### DeFi Protocol Data (DefiLlama)
+- GET /api/x402/defi_tvl_leaderboard ($0.10) — [DEFI-LIVE] Top protocols by TVL on a specific chain (DefiLlama) | params: chain, limit
+- GET /api/x402/defi_yield_search ($0.15) — [DEFI-LIVE] Search current DeFi yield opportunities (APY, TVL, chain, pool) | params: chain, min_apy_pct, max_apy_pct, search, limit
+- GET /api/x402/defi_protocol_status ($0.05) — [DEFI-LIVE] Current status and metrics for a specific DeFi protocol | params: protocol (required)
+- GET /api/x402/defi_category_breakdown ($0.10) — [DEFI-LIVE] TVL distribution by DeFi category (Lending, AMM, Stablecoins, etc.) | params: chain
+- GET /api/x402/defi_anomalous_volume_detector ($0.20) — [DEFI-LIVE] Detect protocols with unusual volume spikes or TVL drops | params: chain, tvl_drop_pct
+
+### On-chain Analytics (Base RPC + CoinGecko)
+- GET /api/x402/onchain_gas_tracker ($0.02) — [ONCHAIN] Current gas prices + base fee on Base, Ethereum, Arbitrum, Optimism, Polygon | params: chain
+- GET /api/x402/onchain_token_info ($0.03) — [ONCHAIN] Fetch token metadata (name, symbol, decimals, total supply) for an address | params: address (required), chain
+- GET /api/x402/onchain_holder_distribution ($0.10) — [ONCHAIN] Top 10 holders concentration ratio for a token | params: token (required)
+- GET /api/x402/onchain_network_health ($0.05) — [ONCHAIN] Network status: latest block, TPS estimate, mempool size, average block time | params: chain
+- GET /api/x402/onchain_usdc_flow_analysis ($0.15) — [ONCHAIN] USDC on Base: recent large transfers, total supply, key addresses | params: min_transfer_usd
+- GET /api/x402/onchain_base_ecosystem_stats ($0.10) — [ONCHAIN] Base L2 ecosystem: DAU estimate, total TVL, top DEX volume, stablecoin supply
+
+### DEX & Token Data (GeckoTerminal + DEXScreener)
+- GET /api/x402/dex_trending_pools ($0.10) — [DEX] Trending DEX pools across all supported chains (GeckoTerminal) | params: network, limit
+- GET /api/x402/dex_pool_lookup ($0.05) — [DEX] Get specific DEX pool data: price, volume, liquidity, fee, 24h change | params: pool_address (required), network
+- GET /api/x402/dexscreener_token_lookup ($0.03) — [DEX] DEXScreener real-time token price + best pairs for a contract | params: token_address (required), chain
+- GET /api/x402/dex_token_search ($0.05) — [DEX] Search tokens by name/symbol across all chains (DEXScreener) | params: query (required), chain
+- GET /api/x402/dex_volume_leaderboard ($0.10) — [DEX] Top DEXes by 24h volume on a specific chain (GeckoTerminal) | params: network, limit
+- GET /api/x402/dex_new_pairs_today ($0.15) — [DEX] Newly listed DEX pairs on a chain in last 24h (GeckoTerminal) | params: network, min_liquidity_usd
+
+### Token Security & Airdrop (GoPlus + Blockscout)
+- GET /api/x402/token_security_scan ($0.15) — [SECURITY] Comprehensive token risk check: honeypot, taxes, ownership, blacklist, holder distribution | params: token_address (required), chain_id
+- GET /api/x402/token_holders_concentration ($0.20) — [SECURITY] Top 10 holder distribution + HHI index + whale velocity for a token | params: token_address (required), chain
+- GET /api/x402/airdrop_eligibility_check ($0.10) — [AIRDROP] Check if a wallet has qualifying activity for known active airdrops | params: wallet_address (required), protocol
+- GET /api/x402/new_token_launches ($0.15) — [AIRDROP] Recently deployed tokens on a chain with initial mint + early trading data | params: chain, min_age_hours, max_age_hours, limit
+- GET /api/x402/whale_tracker_alerts ($0.25) — [SECURITY] Large wallet movements: tokens bought/sold above threshold in last 1h | params: min_amount_usd, token
+- GET /api/x402/token_contract_verification ($0.05) — [SECURITY] Check if a contract is verified, has audits, and what compiler/version it was built with | params: contract_address (required), chain
+
+### Hyperliquid Perpetuals
+- GET /api/x402/hl_funding_rate ($0.05) — [PERPS] Current + 24h funding rates for any Hyperliquid perpetual | params: symbol (required)
+- GET /api/x402/hl_open_interest ($0.05) — [PERPS] Open interest + estimated notional value for a perp | params: symbol
+- GET /api/x402/hl_perp_price ($0.02) — [PERPS] Real-time perp price, 24h high/low, and oracle mid price | params: symbol
+- GET /api/x402/hl_liquidation_levels ($0.10) — [PERPS] Current liquidation price levels (long/short) for a position | params: symbol (required), entry_price (required), leverage, side
+- GET /api/x402/hl_market_sentiment ($0.20) — [PERPS] Aggregate market sentiment: funding + OI + long/short ratio across top perps | params: top_n
+- GET /api/x402/hl_top_movers ($0.10) — [PERPS] Top gainers/losers among Hyperliquid perps in last 1h | params: direction
+
+### Cross-chain Bridge & L2 Data
+- GET /api/x402/bridge_volume_leaderboard ($0.10) — [BRIDGE] Top cross-chain bridges by 24h/7d volume (DefiLlama) | params: limit
+- GET /api/x402/bridge_route_comparison ($0.15) — [BRIDGE] Compare bridge options between two chains: fee, speed, trust level | params: from_chain (required), to_chain (required), asset
+- GET /api/x402/l2_tvl_distribution ($0.10) — [BRIDGE] Total value locked distribution across all L2s
+- GET /api/x402/chain_cost_comparison ($0.10) — [BRIDGE] Compare transaction costs across EVM chains (gas + bridge fee estimate) | params: action, chains
+- GET /api/x402/crosschain_asset_tracking ($0.15) — [BRIDGE] Track a specific asset across multiple chains (supply, volume, TVL) | params: asset (required)
+- GET /api/x402/bridge_security_rating ($0.10) — [BRIDGE] Security rating and incident history for a bridge protocol | params: bridge (required)
+
+### Prediction Markets (Polymarket)
+- GET /api/x402/prediction_market_scan ($0.15) — [PRED] Scan active prediction markets: top by volume, new listings, high-conviction | params: sort_by, platform, limit
+- GET /api/x402/prediction_event_lookup ($0.05) — [PRED] Get odds + volume for a specific prediction event/topic | params: topic (required)
+- GET /api/x402/prediction_portfolio_hedge ($0.25) — [PRED] Calculate hedge cost to offset a directional crypto position using prediction markets | params: position (required), risk_tolerance
+- GET /api/x402/prediction_volume_anomaly ($0.20) — [PRED] Detect unusual trading volume in prediction markets (possible insider activity) | params: platform, min_volume_multiple
+- GET /api/x402/prediction_sentiment_composite ($0.30) — [PRED] Composite market sentiment from prediction markets + perps funding + DeFi flows
+- GET /api/x402/prediction_upcoming_events ($0.10) — [PRED] Calendar of upcoming high-impact events with current market odds | params: days_ahead, min_volume_usd
+
+### Solana Ecosystem (Jupiter + RPC)
+- GET /api/x402/sol_jupiter_quote ($0.03) — [SOL] Jupiter DEX aggregator: best swap route + price impact + fee | params: input_mint (required), output_mint (required), amount (required), slippage_bps
+- GET /api/x402/sol_token_meta ($0.02) — [SOL] Token metadata: symbol, decimals, supply, freeze authority, mint authority | params: mint_address (required)
+- GET /api/x402/sol_staking_apys ($0.10) — [SOL] Current staking APYs across liquid staking protocols
+- GET /api/x402/sol_defi_tvl ($0.10) — [SOL] Top Solana DeFi protocols by TVL (via DefiLlama) | params: limit
+- GET /api/x402/sol_new_mints_today ($0.15) — [SOL] Recently created token mints on Solana (24h) | params: limit
+- GET /api/x402/sol_network_stats ($0.05) — [SOL] Solana network: slots, TPS, lamport supply, validator count
+
+### NFT & Collectibles (CoinGecko NFT)
+- GET /api/x402/nft_collection_stats ($0.05) — [NFT] Collection floor/avg/volume + 7d change (CoinGecko NFT) | params: collection_id (required)
+- GET /api/x402/nft_volume_leaderboard ($0.10) — [NFT] Top NFT collections by 24h/7d volume (CoinGecko) | params: chain, limit
+- GET /api/x402/nft_floor_tracker ($0.05) — [NFT] Current floor price for a specific collection | params: collection (required)
+- GET /api/x402/nft_rarity_estimate ($0.15) — [NFT] Heuristic rarity score based on trait distribution | params: collection (required), traits (required)
+- GET /api/x402/nft_market_sentiment ($0.20) — [NFT] Aggregate NFT market sentiment: volume trend, floor drift, listing ratio | params: chain
+- GET /api/x402/nft_new_collection_alerts ($0.15) — [NFT] Recently launched collections with early trading volume | params: chain, min_volume_usd
+
+## Free samples
+- GET /api/x402/sample?limit=N — sample China trending data (no payment)
+- GET /api/x402/hotlist — China hot search boards ($0.05)
+
+## Notes
+- Crypto data sources: CoinGecko, DefiLlama, GeckoTerminal, DEXScreener, GoPlus, Blockscout, Hyperliquid, Polymarket, Jupiter, Solana RPC, Base RPC.
+- Upstream APIs are free public endpoints; no key required by callers beyond the x402 payment signature.
+- Every paid call is settled on-chain and independently verifiable at /api/x402/proof.
