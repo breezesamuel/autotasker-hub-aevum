@@ -11534,6 +11534,339 @@
           "facilitator": "https://facilitator.payai.network"
         }
       }
+    },
+    "/api/x402/util/evm_chain_lookup": {
+      "get": {
+        "operationId": "evm_chain_lookup",
+        "summary": "[PAYMENT] Look up EVM chains by name/chainId from the public registry (2941 chains)",
+        "tags": [
+          "payment"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Chain name or chainId, e.g. \"base\" or \"8453\""
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            },
+            "example": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.02,
+          "price_atomic": 20000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/util/payment_request_build": {
+      "get": {
+        "operationId": "payment_request_build",
+        "summary": "[PAYMENT] Build a non-custodial payment request (URI/instructions) for any rail with a commission split",
+        "tags": [
+          "payment"
+        ],
+        "parameters": [
+          {
+            "name": "rail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "evm"
+          },
+          {
+            "name": "amountUsd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "chainId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "EVM chainId when rail=evm"
+            },
+            "example": 8453
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "ERC-20 token address (USD amounts)"
+            }
+          },
+          {
+            "name": "decimals",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            },
+            "example": 6
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "recipient (defaults to treasury)"
+            }
+          },
+          {
+            "name": "partnerBps",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            }
+          },
+          {
+            "name": "platformBps",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.05,
+          "price_atomic": 50000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/util/commission_split_calc": {
+      "get": {
+        "operationId": "commission_split_calc",
+        "summary": "[PAYMENT] Split an amount into partner commission / platform fee / net",
+        "tags": [
+          "payment"
+        ],
+        "parameters": [
+          {
+            "name": "amountUsd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "partnerBps",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            },
+            "example": 1000
+          },
+          {
+            "name": "platformBps",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            },
+            "example": 500
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.01,
+          "price_atomic": 10000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/util/payment_channel_stats": {
+      "get": {
+        "operationId": "payment_channel_stats",
+        "summary": "[PAYMENT] Payment channel registry summary (EVM chains, networks, fiat providers, agent protocols)",
+        "tags": [
+          "payment"
+        ],
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "summary"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.02,
+          "price_atomic": 20000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
     }
   },
   "tags": [
@@ -11595,12 +11928,12 @@
     }
   ],
   "x-stats": {
-    "total_endpoints": 184,
+    "total_endpoints": 188,
     "categories": 12,
     "price_range": "$0.02-$0.30 USDC/call",
     "network": "Base (eip155:8453)",
     "payment": "x402 EIP-3009 USDC",
-    "crypto_endpoints": 86,
-    "data_endpoints": 86
+    "crypto_endpoints": 90,
+    "data_endpoints": 90
   }
 }
