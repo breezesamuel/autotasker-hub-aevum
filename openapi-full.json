@@ -6488,7 +6488,7 @@
         }
       }
     },
-    "/api/x402/crypto_price_lookup": {
+    "/api/x402/util/crypto_price_lookup": {
       "get": {
         "operationId": "crypto_price_lookup",
         "summary": "[CRYPTO] Live spot prices for any token pair (CoinGecko API)",
@@ -6558,7 +6558,7 @@
         }
       }
     },
-    "/api/x402/crypto_market_scan": {
+    "/api/x402/util/crypto_market_scan": {
       "get": {
         "operationId": "crypto_market_scan",
         "summary": "[CRYPTO] Top gainers/losers + volume leaders across crypto market",
@@ -6629,7 +6629,7 @@
         }
       }
     },
-    "/api/x402/crypto_portfolio_valuation": {
+    "/api/x402/util/crypto_portfolio_valuation": {
       "get": {
         "operationId": "crypto_portfolio_valuation",
         "summary": "[CRYPTO] Value a list of token holdings in USD (live prices)",
@@ -6689,7 +6689,7 @@
         }
       }
     },
-    "/api/x402/crypto_dominance_index": {
+    "/api/x402/util/crypto_dominance_index": {
       "get": {
         "operationId": "crypto_dominance_index",
         "summary": "[CRYPTO] Market dominance: BTC/ETH share of total market cap + top 10 distribution",
@@ -6739,7 +6739,7 @@
         }
       }
     },
-    "/api/x402/crypto_trend_alerts": {
+    "/api/x402/util/crypto_trend_alerts": {
       "get": {
         "operationId": "crypto_trend_alerts",
         "summary": "[CRYPTO] Detect unusual volume spikes or price moves (>5% in 24h)",
@@ -6800,7 +6800,7 @@
         }
       }
     },
-    "/api/x402/defi_tvl_leaderboard": {
+    "/api/x402/util/defi_tvl_leaderboard": {
       "get": {
         "operationId": "defi_tvl_leaderboard",
         "summary": "[DEFI-LIVE] Top protocols by TVL on a specific chain (DefiLlama)",
@@ -6871,7 +6871,7 @@
         }
       }
     },
-    "/api/x402/defi_yield_search": {
+    "/api/x402/util/defi_yield_search": {
       "get": {
         "operationId": "defi_yield_search",
         "summary": "[DEFI-LIVE] Search current DeFi yield opportunities (APY, TVL, chain, pool)",
@@ -6971,7 +6971,7 @@
         }
       }
     },
-    "/api/x402/defi_protocol_status": {
+    "/api/x402/util/defi_protocol_status": {
       "get": {
         "operationId": "defi_protocol_status",
         "summary": "[DEFI-LIVE] Current status and metrics for a specific DeFi protocol",
@@ -7031,7 +7031,7 @@
         }
       }
     },
-    "/api/x402/defi_category_breakdown": {
+    "/api/x402/util/defi_category_breakdown": {
       "get": {
         "operationId": "defi_category_breakdown",
         "summary": "[DEFI-LIVE] TVL distribution by DeFi category (Lending, AMM, Stablecoins, etc.)",
@@ -7091,7 +7091,7 @@
         }
       }
     },
-    "/api/x402/defi_anomalous_volume_detector": {
+    "/api/x402/util/defi_anomalous_volume_detector": {
       "get": {
         "operationId": "defi_anomalous_volume_detector",
         "summary": "[DEFI-LIVE] Detect protocols with unusual volume spikes or TVL drops",
@@ -7162,7 +7162,7 @@
         }
       }
     },
-    "/api/x402/onchain_gas_tracker": {
+    "/api/x402/util/onchain_gas_tracker": {
       "get": {
         "operationId": "onchain_gas_tracker",
         "summary": "[ONCHAIN] Current gas prices + base fee on Base, Ethereum, Arbitrum, Optimism, Polygon",
@@ -7223,7 +7223,7 @@
         }
       }
     },
-    "/api/x402/onchain_token_info": {
+    "/api/x402/util/onchain_token_info": {
       "get": {
         "operationId": "onchain_token_info",
         "summary": "[ONCHAIN] Fetch token metadata (name, symbol, decimals, total supply) for an address",
@@ -7293,7 +7293,7 @@
         }
       }
     },
-    "/api/x402/onchain_holder_distribution": {
+    "/api/x402/util/onchain_holder_distribution": {
       "get": {
         "operationId": "onchain_holder_distribution",
         "summary": "[ONCHAIN] Top 10 holders concentration ratio for a token",
@@ -7353,7 +7353,7 @@
         }
       }
     },
-    "/api/x402/onchain_network_health": {
+    "/api/x402/util/onchain_network_health": {
       "get": {
         "operationId": "onchain_network_health",
         "summary": "[ONCHAIN] Network status: latest block, TPS estimate, mempool size, average block time",
@@ -7414,7 +7414,7 @@
         }
       }
     },
-    "/api/x402/onchain_usdc_flow_analysis": {
+    "/api/x402/util/onchain_usdc_flow_analysis": {
       "get": {
         "operationId": "onchain_usdc_flow_analysis",
         "summary": "[ONCHAIN] USDC on Base: recent large transfers, total supply, key addresses",
@@ -7475,7 +7475,7 @@
         }
       }
     },
-    "/api/x402/onchain_base_ecosystem_stats": {
+    "/api/x402/util/onchain_base_ecosystem_stats": {
       "get": {
         "operationId": "onchain_base_ecosystem_stats",
         "summary": "[ONCHAIN] Base L2 ecosystem: DAU estimate, total TVL, top DEX volume, stablecoin supply",
@@ -7525,7 +7525,7 @@
         }
       }
     },
-    "/api/x402/dex_trending_pools": {
+    "/api/x402/util/dex_trending_pools": {
       "get": {
         "operationId": "dex_trending_pools",
         "summary": "[DEX] Trending DEX pools across all supported chains (GeckoTerminal)",
@@ -7596,7 +7596,7 @@
         }
       }
     },
-    "/api/x402/dex_pool_lookup": {
+    "/api/x402/util/dex_pool_lookup": {
       "get": {
         "operationId": "dex_pool_lookup",
         "summary": "[DEX] Get specific DEX pool data: price, volume, liquidity, fee, 24h change",
@@ -7666,7 +7666,7 @@
         }
       }
     },
-    "/api/x402/dexscreener_token_lookup": {
+    "/api/x402/util/dexscreener_token_lookup": {
       "get": {
         "operationId": "dexscreener_token_lookup",
         "summary": "[DEX] DEXScreener real-time token price + best pairs for a contract",
@@ -7736,7 +7736,7 @@
         }
       }
     },
-    "/api/x402/dex_token_search": {
+    "/api/x402/util/dex_token_search": {
       "get": {
         "operationId": "dex_token_search",
         "summary": "[DEX] Search tokens by name/symbol across all chains (DEXScreener)",
@@ -7805,7 +7805,7 @@
         }
       }
     },
-    "/api/x402/dex_volume_leaderboard": {
+    "/api/x402/util/dex_volume_leaderboard": {
       "get": {
         "operationId": "dex_volume_leaderboard",
         "summary": "[DEX] Top DEXes by 24h volume on a specific chain (GeckoTerminal)",
@@ -7876,7 +7876,7 @@
         }
       }
     },
-    "/api/x402/dex_new_pairs_today": {
+    "/api/x402/util/dex_new_pairs_today": {
       "get": {
         "operationId": "dex_new_pairs_today",
         "summary": "[DEX] Newly listed DEX pairs on a chain in last 24h (GeckoTerminal)",
@@ -7947,7 +7947,7 @@
         }
       }
     },
-    "/api/x402/token_security_scan": {
+    "/api/x402/util/token_security_scan": {
       "get": {
         "operationId": "token_security_scan",
         "summary": "[SECURITY] Comprehensive token risk check: honeypot, taxes, ownership, blacklist, holder distribution",
@@ -8017,7 +8017,7 @@
         }
       }
     },
-    "/api/x402/token_holders_concentration": {
+    "/api/x402/util/token_holders_concentration": {
       "get": {
         "operationId": "token_holders_concentration",
         "summary": "[SECURITY] Top 10 holder distribution + HHI index + whale velocity for a token",
@@ -8087,7 +8087,7 @@
         }
       }
     },
-    "/api/x402/airdrop_eligibility_check": {
+    "/api/x402/util/airdrop_eligibility_check": {
       "get": {
         "operationId": "airdrop_eligibility_check",
         "summary": "[AIRDROP] Check if a wallet has qualifying activity for known active airdrops",
@@ -8156,7 +8156,7 @@
         }
       }
     },
-    "/api/x402/new_token_launches": {
+    "/api/x402/util/new_token_launches": {
       "get": {
         "operationId": "new_token_launches",
         "summary": "[AIRDROP] Recently deployed tokens on a chain with initial mint + early trading data",
@@ -8247,7 +8247,7 @@
         }
       }
     },
-    "/api/x402/whale_tracker_alerts": {
+    "/api/x402/util/whale_tracker_alerts": {
       "get": {
         "operationId": "whale_tracker_alerts",
         "summary": "[SECURITY] Large wallet movements: tokens bought/sold above threshold in last 1h",
@@ -8317,7 +8317,7 @@
         }
       }
     },
-    "/api/x402/token_contract_verification": {
+    "/api/x402/util/token_contract_verification": {
       "get": {
         "operationId": "token_contract_verification",
         "summary": "[SECURITY] Check if a contract is verified, has audits, and what compiler/version it was built with",
@@ -8387,7 +8387,7 @@
         }
       }
     },
-    "/api/x402/hl_funding_rate": {
+    "/api/x402/util/hl_funding_rate": {
       "get": {
         "operationId": "hl_funding_rate",
         "summary": "[PERPS] Current + 24h funding rates for any Hyperliquid perpetual",
@@ -8447,7 +8447,7 @@
         }
       }
     },
-    "/api/x402/hl_open_interest": {
+    "/api/x402/util/hl_open_interest": {
       "get": {
         "operationId": "hl_open_interest",
         "summary": "[PERPS] Open interest + estimated notional value for a perp",
@@ -8508,7 +8508,7 @@
         }
       }
     },
-    "/api/x402/hl_perp_price": {
+    "/api/x402/util/hl_perp_price": {
       "get": {
         "operationId": "hl_perp_price",
         "summary": "[PERPS] Real-time perp price, 24h high/low, and oracle mid price",
@@ -8569,7 +8569,7 @@
         }
       }
     },
-    "/api/x402/hl_liquidation_levels": {
+    "/api/x402/util/hl_liquidation_levels": {
       "get": {
         "operationId": "hl_liquidation_levels",
         "summary": "[PERPS] Current liquidation price levels (long/short) for a position",
@@ -8658,7 +8658,7 @@
         }
       }
     },
-    "/api/x402/hl_market_sentiment": {
+    "/api/x402/util/hl_market_sentiment": {
       "get": {
         "operationId": "hl_market_sentiment",
         "summary": "[PERPS] Aggregate market sentiment: funding + OI + long/short ratio across top perps",
@@ -8719,7 +8719,7 @@
         }
       }
     },
-    "/api/x402/hl_top_movers": {
+    "/api/x402/util/hl_top_movers": {
       "get": {
         "operationId": "hl_top_movers",
         "summary": "[PERPS] Top gainers/losers among Hyperliquid perps in last 1h",
@@ -8780,7 +8780,7 @@
         }
       }
     },
-    "/api/x402/bridge_volume_leaderboard": {
+    "/api/x402/util/bridge_volume_leaderboard": {
       "get": {
         "operationId": "bridge_volume_leaderboard",
         "summary": "[BRIDGE] Top cross-chain bridges by 24h/7d volume (DefiLlama)",
@@ -8841,7 +8841,7 @@
         }
       }
     },
-    "/api/x402/bridge_route_comparison": {
+    "/api/x402/util/bridge_route_comparison": {
       "get": {
         "operationId": "bridge_route_comparison",
         "summary": "[BRIDGE] Compare bridge options between two chains: fee, speed, trust level",
@@ -8920,7 +8920,7 @@
         }
       }
     },
-    "/api/x402/l2_tvl_distribution": {
+    "/api/x402/util/l2_tvl_distribution": {
       "get": {
         "operationId": "l2_tvl_distribution",
         "summary": "[BRIDGE] Total value locked distribution across all L2s",
@@ -8970,7 +8970,7 @@
         }
       }
     },
-    "/api/x402/chain_cost_comparison": {
+    "/api/x402/util/chain_cost_comparison": {
       "get": {
         "operationId": "chain_cost_comparison",
         "summary": "[BRIDGE] Compare transaction costs across EVM chains (gas + bridge fee estimate)",
@@ -9046,7 +9046,7 @@
         }
       }
     },
-    "/api/x402/crosschain_asset_tracking": {
+    "/api/x402/util/crosschain_asset_tracking": {
       "get": {
         "operationId": "crosschain_asset_tracking",
         "summary": "[BRIDGE] Track a specific asset across multiple chains (supply, volume, TVL)",
@@ -9107,7 +9107,7 @@
         }
       }
     },
-    "/api/x402/bridge_security_rating": {
+    "/api/x402/util/bridge_security_rating": {
       "get": {
         "operationId": "bridge_security_rating",
         "summary": "[BRIDGE] Security rating and incident history for a bridge protocol",
@@ -9167,7 +9167,7 @@
         }
       }
     },
-    "/api/x402/prediction_market_scan": {
+    "/api/x402/util/prediction_market_scan": {
       "get": {
         "operationId": "prediction_market_scan",
         "summary": "[PRED] Scan active prediction markets: top by volume, new listings, high-conviction",
@@ -9248,7 +9248,7 @@
         }
       }
     },
-    "/api/x402/prediction_event_lookup": {
+    "/api/x402/util/prediction_event_lookup": {
       "get": {
         "operationId": "prediction_event_lookup",
         "summary": "[PRED] Get odds + volume for a specific prediction event/topic",
@@ -9308,7 +9308,7 @@
         }
       }
     },
-    "/api/x402/prediction_portfolio_hedge": {
+    "/api/x402/util/prediction_portfolio_hedge": {
       "get": {
         "operationId": "prediction_portfolio_hedge",
         "summary": "[PRED] Calculate hedge cost to offset a directional crypto position using prediction markets",
@@ -9378,7 +9378,7 @@
         }
       }
     },
-    "/api/x402/prediction_volume_anomaly": {
+    "/api/x402/util/prediction_volume_anomaly": {
       "get": {
         "operationId": "prediction_volume_anomaly",
         "summary": "[PRED] Detect unusual trading volume in prediction markets (possible insider activity)",
@@ -9449,7 +9449,7 @@
         }
       }
     },
-    "/api/x402/prediction_sentiment_composite": {
+    "/api/x402/util/prediction_sentiment_composite": {
       "get": {
         "operationId": "prediction_sentiment_composite",
         "summary": "[PRED] Composite market sentiment from prediction markets + perps funding + DeFi flows",
@@ -9499,7 +9499,7 @@
         }
       }
     },
-    "/api/x402/prediction_upcoming_events": {
+    "/api/x402/util/prediction_upcoming_events": {
       "get": {
         "operationId": "prediction_upcoming_events",
         "summary": "[PRED] Calendar of upcoming high-impact events with current market odds",
@@ -9570,7 +9570,7 @@
         }
       }
     },
-    "/api/x402/sol_jupiter_quote": {
+    "/api/x402/util/sol_jupiter_quote": {
       "get": {
         "operationId": "sol_jupiter_quote",
         "summary": "[SOL] Jupiter DEX aggregator: best swap route + price impact + fee",
@@ -9658,7 +9658,7 @@
         }
       }
     },
-    "/api/x402/sol_token_meta": {
+    "/api/x402/util/sol_token_meta": {
       "get": {
         "operationId": "sol_token_meta",
         "summary": "[SOL] Token metadata: symbol, decimals, supply, freeze authority, mint authority",
@@ -9718,7 +9718,7 @@
         }
       }
     },
-    "/api/x402/sol_staking_apys": {
+    "/api/x402/util/sol_staking_apys": {
       "get": {
         "operationId": "sol_staking_apys",
         "summary": "[SOL] Current staking APYs across liquid staking protocols",
@@ -9768,7 +9768,7 @@
         }
       }
     },
-    "/api/x402/sol_defi_tvl": {
+    "/api/x402/util/sol_defi_tvl": {
       "get": {
         "operationId": "sol_defi_tvl",
         "summary": "[SOL] Top Solana DeFi protocols by TVL (via DefiLlama)",
@@ -9829,7 +9829,7 @@
         }
       }
     },
-    "/api/x402/sol_new_mints_today": {
+    "/api/x402/util/sol_new_mints_today": {
       "get": {
         "operationId": "sol_new_mints_today",
         "summary": "[SOL] Recently created token mints on Solana (24h)",
@@ -9890,7 +9890,7 @@
         }
       }
     },
-    "/api/x402/sol_network_stats": {
+    "/api/x402/util/sol_network_stats": {
       "get": {
         "operationId": "sol_network_stats",
         "summary": "[SOL] Solana network: slots, TPS, lamport supply, validator count",
@@ -9940,7 +9940,7 @@
         }
       }
     },
-    "/api/x402/nft_collection_stats": {
+    "/api/x402/util/nft_collection_stats": {
       "get": {
         "operationId": "nft_collection_stats",
         "summary": "[NFT] Collection floor/avg/volume + 7d change (CoinGecko NFT)",
@@ -10000,7 +10000,7 @@
         }
       }
     },
-    "/api/x402/nft_volume_leaderboard": {
+    "/api/x402/util/nft_volume_leaderboard": {
       "get": {
         "operationId": "nft_volume_leaderboard",
         "summary": "[NFT] Top NFT collections by 24h/7d volume (CoinGecko)",
@@ -10071,7 +10071,7 @@
         }
       }
     },
-    "/api/x402/nft_floor_tracker": {
+    "/api/x402/util/nft_floor_tracker": {
       "get": {
         "operationId": "nft_floor_tracker",
         "summary": "[NFT] Current floor price for a specific collection",
@@ -10131,7 +10131,7 @@
         }
       }
     },
-    "/api/x402/nft_rarity_estimate": {
+    "/api/x402/util/nft_rarity_estimate": {
       "get": {
         "operationId": "nft_rarity_estimate",
         "summary": "[NFT] Heuristic rarity score based on trait distribution",
@@ -10200,7 +10200,7 @@
         }
       }
     },
-    "/api/x402/nft_market_sentiment": {
+    "/api/x402/util/nft_market_sentiment": {
       "get": {
         "operationId": "nft_market_sentiment",
         "summary": "[NFT] Aggregate NFT market sentiment: volume trend, floor drift, listing ratio",
@@ -10261,7 +10261,7 @@
         }
       }
     },
-    "/api/x402/nft_new_collection_alerts": {
+    "/api/x402/util/nft_new_collection_alerts": {
       "get": {
         "operationId": "nft_new_collection_alerts",
         "summary": "[NFT] Recently launched collections with early trading volume",
@@ -10332,7 +10332,7 @@
         }
       }
     },
-    "/api/x402/market_fear_greed": {
+    "/api/x402/util/market_fear_greed": {
       "get": {
         "operationId": "market_fear_greed",
         "summary": "[SENT] Crypto Fear & Greed Index (now + 7d + 30d history)",
@@ -10393,7 +10393,7 @@
         }
       }
     },
-    "/api/x402/market_regime_score": {
+    "/api/x402/util/market_regime_score": {
       "get": {
         "operationId": "market_regime_score",
         "summary": "[SENT] Composite market regime: F&G + BTC dominance + stablecoin supply + perp funding bias",
@@ -10443,7 +10443,7 @@
         }
       }
     },
-    "/api/x402/stablecoin_flow_snapshot": {
+    "/api/x402/util/stablecoin_flow_snapshot": {
       "get": {
         "operationId": "stablecoin_flow_snapshot",
         "summary": "[SENT] USDC/USDT total supply + 24h change (capital rotation signal)",
@@ -10493,7 +10493,7 @@
         }
       }
     },
-    "/api/x402/onchain_activity_index": {
+    "/api/x402/util/onchain_activity_index": {
       "get": {
         "operationId": "onchain_activity_index",
         "summary": "[SENT] On-chain activity composite: active L2 TVL trend + DEX volume + bridge flow",
@@ -10554,7 +10554,7 @@
         }
       }
     },
-    "/api/x402/sentiment_divergence_alerts": {
+    "/api/x402/util/sentiment_divergence_alerts": {
       "get": {
         "operationId": "sentiment_divergence_alerts",
         "summary": "[SENT] Flag divergence between price and sentiment (contrarian signals)",
@@ -10604,7 +10604,7 @@
         }
       }
     },
-    "/api/x402/macro_event_calendar": {
+    "/api/x402/util/macro_event_calendar": {
       "get": {
         "operationId": "macro_event_calendar",
         "summary": "[SENT] Upcoming high-impact crypto/macro events (FOMC, ETF flows, token unlocks)",
@@ -10665,7 +10665,7 @@
         }
       }
     },
-    "/api/x402/daily_crypto_briefing": {
+    "/api/x402/util/daily_crypto_briefing": {
       "get": {
         "operationId": "daily_crypto_briefing",
         "summary": "[PREMIUM] One-call executive brief: regime + top movers + DEX + yields + sentiment + stablecoin flows",
@@ -10715,7 +10715,7 @@
         }
       }
     },
-    "/api/x402/token_full_dossier": {
+    "/api/x402/util/token_full_dossier": {
       "get": {
         "operationId": "token_full_dossier",
         "summary": "[PREMIUM] Complete dossier for a token: price + security + holders + DEX pools + metadata in one call",
@@ -10784,7 +10784,7 @@
         }
       }
     },
-    "/api/x402/tradable_signal_pack": {
+    "/api/x402/util/tradable_signal_pack": {
       "get": {
         "operationId": "tradable_signal_pack",
         "summary": "[PREMIUM] Actionable signal bundle: perps funding + OI + sentiment + whale flag, pre-ranked by conviction",
@@ -10845,7 +10845,7 @@
         }
       }
     },
-    "/api/x402/portfolio_watch_report": {
+    "/api/x402/util/portfolio_watch_report": {
       "get": {
         "operationId": "portfolio_watch_report",
         "summary": "[PREMIUM] Multi-asset valuation + regime context + suggested hedges for a holdings list",
@@ -10905,7 +10905,7 @@
         }
       }
     },
-    "/api/x402/newcoin_radar": {
+    "/api/x402/util/newcoin_radar": {
       "get": {
         "operationId": "newcoin_radar",
         "summary": "[PREMIUM] Early-mover pack: new mints + first DEX pools + instant security flags",
@@ -10966,7 +10966,7 @@
         }
       }
     },
-    "/api/x402/whale_report": {
+    "/api/x402/util/whale_report": {
       "get": {
         "operationId": "whale_report",
         "summary": "[PREMIUM] Large-activity report: big transfers + open-interest + funding, cross-sourced",
@@ -11037,7 +11037,7 @@
         }
       }
     },
-    "/api/x402/sports_live_scoreboard": {
+    "/api/x402/util/sports_live_scoreboard": {
       "get": {
         "operationId": "sports_live_scoreboard",
         "summary": "[SPORTS] Live scoreboard for a league (ESPN). Supported slugs: nba, nhl, mlb, nfl, eng.1 (EPL), espn slug forms like basketball/nba",
@@ -11097,7 +11097,7 @@
         }
       }
     },
-    "/api/x402/sports_schedule_lookup": {
+    "/api/x402/util/sports_schedule_lookup": {
       "get": {
         "operationId": "sports_schedule_lookup",
         "summary": "[SPORTS] Game schedule for a date (ESPN scoreboard?dates=)",
@@ -11166,7 +11166,7 @@
         }
       }
     },
-    "/api/x402/sports_team_standings": {
+    "/api/x402/util/sports_team_standings": {
       "get": {
         "operationId": "sports_team_standings",
         "summary": "[SPORTS] League standings table (ESPN v2): NBA, EPL (eng.1), NHL",
@@ -11226,7 +11226,7 @@
         }
       }
     },
-    "/api/x402/sports_game_boxscore": {
+    "/api/x402/util/sports_game_boxscore": {
       "get": {
         "operationId": "sports_game_boxscore",
         "summary": "[SPORTS] Single game detail via ESPN scoreboard id filter",
@@ -11295,7 +11295,7 @@
         }
       }
     },
-    "/api/x402/sports_events_recent": {
+    "/api/x402/util/sports_events_recent": {
       "get": {
         "operationId": "sports_events_recent",
         "summary": "[SPORTS] Completed/in-progress games over the last N days for a league (ESPN scoreboard by date)",
@@ -11365,7 +11365,7 @@
         }
       }
     },
-    "/api/x402/sports_events_upcoming": {
+    "/api/x402/util/sports_events_upcoming": {
       "get": {
         "operationId": "sports_events_upcoming",
         "summary": "[SPORTS] Games scheduled for the next N days for a league (ESPN scoreboard by date)",
@@ -11435,7 +11435,7 @@
         }
       }
     },
-    "/api/x402/sports_sport_digest": {
+    "/api/x402/util/sports_sport_digest": {
       "get": {
         "operationId": "sports_sport_digest",
         "summary": "[SPORTS] Multi-league digest: NBA + EPL + NHL live scoreboards in one call (premium composite)",
@@ -11484,7 +11484,7 @@
         }
       }
     },
-    "/api/x402/sports_league_routine": {
+    "/api/x402/util/sports_league_routine": {
       "get": {
         "operationId": "sports_league_routine",
         "summary": "[SPORTS] League routine pack: standings + next events digest for one league (premium composite)",
@@ -11544,7 +11544,7 @@
         }
       }
     },
-    "/api/x402/weather_current": {
+    "/api/x402/util/weather_current": {
       "get": {
         "operationId": "weather_current",
         "summary": "[WEATHER] Current conditions (temp, humidity, wind) at a latitude/longitude (Open-Meteo)",
@@ -11612,7 +11612,7 @@
         }
       }
     },
-    "/api/x402/weather_forecast": {
+    "/api/x402/util/weather_forecast": {
       "get": {
         "operationId": "weather_forecast",
         "summary": "[WEATHER] Daily forecast 1-14 days: high/low, weathercode, precipitation probability, max wind (Open-Meteo)",
@@ -11690,7 +11690,7 @@
         }
       }
     },
-    "/api/x402/weather_geocode": {
+    "/api/x402/util/weather_geocode": {
       "get": {
         "operationId": "weather_geocode",
         "summary": "[WEATHER] Resolve a place name to lat/lon + population (Open-Meteo geocoding)",
@@ -11759,7 +11759,7 @@
         }
       }
     },
-    "/api/x402/weather_aqi_check": {
+    "/api/x402/util/weather_aqi_check": {
       "get": {
         "operationId": "weather_aqi_check",
         "summary": "[WEATHER] Current air quality: PM10, ozone, NO2, SO2, CO at a lat/lon (Open-Meteo AQ)",
@@ -11827,7 +11827,7 @@
         }
       }
     },
-    "/api/x402/weather_risk_flags": {
+    "/api/x402/util/weather_risk_flags": {
       "get": {
         "operationId": "weather_risk_flags",
         "summary": "[WEATHER] Risk flags for a location: heavy-rain, high-wind, heat, cold, poor-air quality (composite of forecast + AQ)",
@@ -11905,7 +11905,7 @@
         }
       }
     },
-    "/api/x402/city_climate_brief": {
+    "/api/x402/util/city_climate_brief": {
       "get": {
         "operationId": "city_climate_brief",
         "summary": "[WEATHER] City climate brief: geocode + current + N-day forecast + air quality in one call (premium composite)",
@@ -11974,7 +11974,7 @@
         }
       }
     },
-    "/api/x402/fx_rate_lookup": {
+    "/api/x402/util/fx_rate_lookup": {
       "get": {
         "operationId": "fx_rate_lookup",
         "summary": "[FX] Live currency rates vs a base currency (ExchangeRate-API daily feed, free)",
@@ -12043,7 +12043,7 @@
         }
       }
     },
-    "/api/x402/fx_pair_convert": {
+    "/api/x402/util/fx_pair_convert": {
       "get": {
         "operationId": "fx_pair_convert",
         "summary": "[FX] Convert an amount between two currencies using the daily free FX feed",
