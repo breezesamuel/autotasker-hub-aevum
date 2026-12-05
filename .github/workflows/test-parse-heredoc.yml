@@ -1,0 +1,13 @@
+name: test-parse-heredoc
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: with-heredoc
+        run: |
+          cat <<'PROV_EOF' > /tmp/x
+          hello world
+          PROV_EOF
+          echo "done"
