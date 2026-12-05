@@ -79,7 +79,7 @@ jobs:
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new llms-full.txt "$USER@$ECS:$APP/llms.txt"
           echo "core + discovery uploaded"
 
-      - name: "Restart live server (safe, verify pid cwd before killing)"
+      - name: "Restart + recover live server"
         run: |
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" '
           set -e
@@ -89,7 +89,7 @@ jobs:
             cwd=$(readlink -f /proc/$pid/cwd 2>/dev/null)
             echo "its cwd: $cwd"
             if [ "$cwd" = "/www/autotasker/app" ]; then
-              echo "safety check passed - stopping orphan node server"
+              echo "safety check passed - stopping old server"
               kill -TERM $pid
               for i in $(seq 1 20); do kill -0 $pid 2>/dev/null || break; sleep 1; done
             else
@@ -97,28 +97,29 @@ jobs:
               exit 1
             fi
           fi
-          # Let systemd (Restart=always) take the port; fallback to manual start.
-          st=""
-          for i in $(seq 1 15); do
-            st=$(systemctl is-active autotasker || true)
-            [ "$st" = "active" ] && break
-            sleep 2
-          done
-          echo "systemd state: $st"
-          if [ "$st" != "active" ]; then
-            echo "systemd did not take the port - starting manually (detached)"
-            cd /www/autotasker/app
-            setsid /usr/bin/env node server.js >> /www/autotasker/data/manual-server.log 2>&1 < /dev/null &
-            sleep 5
-          fi
+          # The systemd unit has been crash-looping (could not bind 8795 while the
+          # orphan held it). Stop it so it cannot fight a manual start for the port.
+          systemctl stop autotasker || true
+          echo "systemd autotasker stopped"
+          # Start the server the way production actually runs it: detached manual node.
+          cd /www/autotasker/app
+          setsid /usr/bin/env node server.js >> /www/autotasker/data/manual-server.log 2>&1 < /dev/null &
+          up=0
           for i in $(seq 1 30); do
             if curl -sf http://localhost:8795/api/status > /dev/null 2>&1; then
-              echo "api up after ~$((i*2))s"; exit 0
+              echo "api up after ~$((i*2))s"; up=1; break
             fi
             sleep 2
           done
-          echo "api still down after 60s" >&2; tail -5 /www/autotasker/data/service.err.log 2>/dev/null || true
-          exit 1
+          if [ "$up" != "1" ]; then
+            echo "API STILL DOWN - dumping crash context:"
+            echo "=== service.err.log (last 50) ==="
+            tail -50 /www/autotasker/data/service.err.log 2>/dev/null || echo "(none)"
+            echo "=== manual-server.log (last 50) ==="
+            tail -50 /www/autotasker/data/manual-server.log 2>/dev/null || echo "(none)"
+            exit 1
+          fi
+          curl -sf http://localhost:8795/api/status | head -c 300; echo
           '
 
       - name: Diagnose service + deployed files
