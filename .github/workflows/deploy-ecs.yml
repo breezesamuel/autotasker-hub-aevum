@@ -79,24 +79,46 @@ jobs:
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new llms-full.txt "$USER@$ECS:$APP/llms.txt"
           echo "core + discovery uploaded"
 
-      - name: Restart service
+      - name: Restart live server (safe: verify pid cwd before killing)
         run: |
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" '
           set -e
-          systemctl restart autotasker
-          for i in $(seq 1 24); do
-            st=$(systemctl is-active autotasker || true)
-            if [ "$st" = "active" ]; then break; fi
-            sleep 5
-          done
-          echo "service state after wait: $st"
-          for i in $(seq 1 24); do
-            if curl -sf http://localhost:8795/api/status > /dev/null; then
-              echo "api up after $((i*5))s"; exit 0
+          pid=$(ss -ltnp 2>/dev/null | grep 8795 | sed -n "s/.*pid=\([0-9]*\).*/\1/p" | head -1)
+          echo "live server pid on 8795: ${pid:-none}"
+          if [ -n "$pid" ]; then
+            cwd=$(readlink -f /proc/$pid/cwd 2>/dev/null)
+            echo "its cwd: $cwd"
+            if [ "$cwd" = "/www/autotasker/app" ]; then
+              echo "safety check passed - stopping orphan node server"
+              kill -TERM $pid
+              for i in $(seq 1 20); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+            else
+              echo "ABORT: pid $pid cwd is not /www/autotasker/app - refusing to kill" >&2
+              exit 1
             fi
-            sleep 5
+          fi
+          # Let systemd (Restart=always) take the port; fallback to manual start.
+          st=""
+          for i in $(seq 1 15); do
+            st=$(systemctl is-active autotasker || true)
+            [ "$st" = "active" ] && break
+            sleep 2
           done
-          echo "api still down after 120s" >&2; exit 1
+          echo "systemd state: $st"
+          if [ "$st" != "active" ]; then
+            echo "systemd did not take the port - starting manually (detached)"
+            cd /www/autotasker/app
+            setsid /usr/bin/env node server.js >> /www/autotasker/data/manual-server.log 2>&1 < /dev/null &
+            sleep 5
+          fi
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8795/api/status > /dev/null 2>&1; then
+              echo "api up after ~$((i*2))s"; exit 0
+            fi
+            sleep 2
+          done
+          echo "api still down after 60s" >&2; tail -5 /www/autotasker/data/service.err.log 2>/dev/null || true
+          exit 1
           '
 
       - name: Diagnose service + deployed files
