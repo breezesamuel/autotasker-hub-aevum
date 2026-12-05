@@ -63,6 +63,20 @@ jobs:
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new llms-full.txt "$USER@$ECS:$APP/llms.txt"
           echo "core + discovery uploaded"
 
+      - name: Provision test-credit secret (ECS-local, 0600; trial feature off if unset)
+        if: ${{ secrets.TEST_CREDIT_SECRET != '' }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" '
+          set -e
+          mkdir -p /www/autotasker/data
+          umask 077
+          cat > /www/autotasker/data/test-credit-secret
+          chmod 600 /www/autotasker/data/test-credit-secret
+          echo "test-credit secret provisioned ($(wc -c < /www/autotasker/data/test-credit-secret) bytes, mode 600)"
+          ' <<'PROV_EOF'
+          ${{ secrets.TEST_CREDIT_SECRET }}
+          PROV_EOF
+
       - name: "Restart + recover live server"
         run: |
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" '
