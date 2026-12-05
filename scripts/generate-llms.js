@@ -23,6 +23,8 @@ var MODULES = [
   ['level45-nft', 'L45_TOOLS', 'NFT & Collectibles (CoinGecko NFT)'],
   ['level46-sentiment', 'L46_TOOLS', 'Market Sentiment & On-chain Composite'],
   ['level47-premium', 'L47_TOOLS', 'Premium Bundled Briefings (high-ARPU)'],
+  ['level48-sports', 'L48_TOOLS', 'Sports Live Data (ESPN, free)'],
+  ['level49-weather', 'L49_TOOLS', 'Weather, Air Quality & FX (Open-Meteo, ExchangeRate-API)'],
 ];
 var loaded = [];
 MODULES.forEach(function(m) {
@@ -35,15 +37,15 @@ var BASE = 'https://autotasker.highkingflower.com';
 var L = [];
 L.push('# AutoTasker Hub');
 L.push('');
-L.push('Pay-per-call data API for AI agents over the x402 protocol. 162 endpoints total:');
-L.push('20 China social/trending data + 58 crypto/digital-asset data + 84 utility endpoints.');
+L.push('Pay-per-call data API for AI agents over the x402 protocol. 190 endpoints total:');
+L.push('20 China social/trending data + 86 crypto/sports/weather data + 84 utility endpoints.');
 L.push('All paid calls settle in USDC on Base mainnet (eip155:8453) via the PayAI facilitator.');
 L.push('No API key, no signup — send an x402 payment signature with the request.');
 L.push('');
 L.push('## Discovery');
 L.push('- GET /.well-known/x402 — x402 service discovery document');
-L.push('- GET /.well-known/mcp.json — MCP server discovery (81 tools)');
-L.push('- GET /openapi.json — OpenAPI 3.0 spec (162 endpoints)');
+L.push('- GET /.well-known/mcp.json — MCP server discovery (109 tools)');
+L.push('- GET /openapi.json — OpenAPI 3.0 spec (190 endpoints)');
 L.push('- POST /mcp — MCP JSON-RPC: initialize / tools/list / tools/call');
 L.push('- GET /api/x402/proof — on-chain settlement proof (authoritative)');
 L.push('- GET /api/status — health check');
@@ -53,7 +55,7 @@ L.push('Network: eip155:8453 (Base) · Asset: USDC 0x833589fCD6eDb6E08f4c7C32D4f
 L.push('PayTo: 0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C · Facilitator: https://facilitator.payai.network');
 L.push('Unpaid calls return HTTP 402 with a PAYMENT-REQUIRED header. Retry with a valid PAYMENT-SIGNATURE header.');
 L.push('');
-L.push('## Crypto & Digital Asset Endpoints (58)');
+L.push('## Crypto & Digital Asset Data + Sports/Weather Endpoints (86)');
 L.push('All crypto tools are read-only metadata APIs. Prices in USDC per call.');
 L.push('');
 loaded.forEach(function(group) {

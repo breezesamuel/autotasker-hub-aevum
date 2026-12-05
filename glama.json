@@ -1,7 +1,7 @@
 {
   "name": "autotasker-crypto-data",
   "displayName": "AutoTasker Hub — Crypto & Digital Asset Data (x402)",
-  "description": "58 pay-per-call crypto/digital-asset data tools over the x402 protocol on Base USDC. Market prices, DeFi TVL/yields, DEX pools, on-chain analytics, token security, Hyperliquid perpetuals, prediction markets, Solana, and NFT data. All read-only APIs with on-chain payment settlement via PayAI facilitator.",
+  "description": "86 pay-per-call data tools (crypto, sports, weather, FX) over the x402 protocol on Base USDC. Market prices, DeFi, on-chain, DEX, token security, perpetuals, prediction markets, Solana, NFT, sports live data, weather/air-quality, and FX rates. All read-only APIs with on-chain payment settlement via PayAI facilitator.",
   "version": "2.0.0",
   "license": "MIT",
   "repository": {
@@ -10,9 +10,21 @@
   },
   "homepage": "https://autotasker.highkingflower.com",
   "keywords": [
-    "x402", "crypto", "defi", "dex", "onchain", "solana", "nft",
-    "prediction-markets", "hyperliquid", "token-security", "base",
-    "usdc", "pay-per-call", "agent-tools", "mcp"
+    "x402",
+    "crypto",
+    "defi",
+    "dex",
+    "onchain",
+    "solana",
+    "nft",
+    "prediction-markets",
+    "hyperliquid",
+    "token-security",
+    "base",
+    "usdc",
+    "pay-per-call",
+    "agent-tools",
+    "mcp"
   ],
   "transport": {
     "type": "http",
@@ -32,85 +44,456 @@
     "llmsTxt": "https://autotasker.highkingflower.com/llms.txt"
   },
   "stats": {
-    "totalTools": 70,
-    "categories": 12,
+    "totalTools": 86,
+    "categories": 14,
     "priceRange": "$0.02 - $0.75 USDC per call",
     "dataSources": [
-      "CoinGecko", "DefiLlama", "GeckoTerminal", "DEXScreener",
-      "GoPlus Security", "Blockscout", "Hyperliquid", "Polymarket",
-      "Jupiter", "Solana RPC", "Base Public RPC"
+      "CoinGecko",
+      "DefiLlama",
+      "GeckoTerminal",
+      "DEXScreener",
+      "GoPlus Security",
+      "Blockscout",
+      "Hyperliquid",
+      "Polymarket",
+      "Jupiter",
+      "Solana RPC",
+      "Base Public RPC",
+      "ESPN",
+      "Open-Meteo",
+      "ExchangeRate-API"
     ]
   },
   "tools": [
-    {"name": "crypto_price_lookup", "priceUsd": 0.05, "category": "market"},
-    {"name": "crypto_market_scan", "priceUsd": 0.10, "category": "market"},
-    {"name": "crypto_portfolio_valuation", "priceUsd": 0.05, "category": "market"},
-    {"name": "crypto_dominance_index", "priceUsd": 0.05, "category": "market"},
-    {"name": "crypto_trend_alerts", "priceUsd": 0.15, "category": "market"},
-    {"name": "defi_tvl_leaderboard", "priceUsd": 0.10, "category": "defi"},
-    {"name": "defi_yield_search", "priceUsd": 0.15, "category": "defi"},
-    {"name": "defi_protocol_status", "priceUsd": 0.05, "category": "defi"},
-    {"name": "defi_category_breakdown", "priceUsd": 0.10, "category": "defi"},
-    {"name": "defi_anomalous_volume_detector", "priceUsd": 0.20, "category": "defi"},
-    {"name": "onchain_gas_tracker", "priceUsd": 0.02, "category": "onchain"},
-    {"name": "onchain_token_info", "priceUsd": 0.03, "category": "onchain"},
-    {"name": "onchain_holder_distribution", "priceUsd": 0.10, "category": "onchain"},
-    {"name": "onchain_network_health", "priceUsd": 0.05, "category": "onchain"},
-    {"name": "onchain_usdc_flow_analysis", "priceUsd": 0.15, "category": "onchain"},
-    {"name": "onchain_base_ecosystem_stats", "priceUsd": 0.10, "category": "onchain"},
-    {"name": "dex_trending_pools", "priceUsd": 0.10, "category": "dex"},
-    {"name": "dex_pool_lookup", "priceUsd": 0.05, "category": "dex"},
-    {"name": "dexscreener_token_lookup", "priceUsd": 0.03, "category": "dex"},
-    {"name": "dex_token_search", "priceUsd": 0.05, "category": "dex"},
-    {"name": "dex_volume_leaderboard", "priceUsd": 0.10, "category": "dex"},
-    {"name": "dex_new_pairs_today", "priceUsd": 0.15, "category": "dex"},
-    {"name": "token_security_scan", "priceUsd": 0.15, "category": "security"},
-    {"name": "token_holders_concentration", "priceUsd": 0.20, "category": "security"},
-    {"name": "airdrop_eligibility_check", "priceUsd": 0.10, "category": "security"},
-    {"name": "new_token_launches", "priceUsd": 0.15, "category": "security"},
-    {"name": "whale_tracker_alerts", "priceUsd": 0.25, "category": "security"},
-    {"name": "token_contract_verification", "priceUsd": 0.05, "category": "security"},
-    {"name": "hl_funding_rate", "priceUsd": 0.05, "category": "perpetuals"},
-    {"name": "hl_open_interest", "priceUsd": 0.05, "category": "perpetuals"},
-    {"name": "hl_perp_price", "priceUsd": 0.02, "category": "perpetuals"},
-    {"name": "hl_liquidation_levels", "priceUsd": 0.10, "category": "perpetuals"},
-    {"name": "hl_market_sentiment", "priceUsd": 0.20, "category": "perpetuals"},
-    {"name": "hl_top_movers", "priceUsd": 0.10, "category": "perpetuals"},
-    {"name": "bridge_volume_leaderboard", "priceUsd": 0.10, "category": "bridges"},
-    {"name": "bridge_route_comparison", "priceUsd": 0.15, "category": "bridges"},
-    {"name": "l2_tvl_distribution", "priceUsd": 0.10, "category": "bridges"},
-    {"name": "chain_cost_comparison", "priceUsd": 0.10, "category": "bridges"},
-    {"name": "crosschain_asset_tracking", "priceUsd": 0.15, "category": "bridges"},
-    {"name": "bridge_security_rating", "priceUsd": 0.10, "category": "bridges"},
-    {"name": "prediction_market_scan", "priceUsd": 0.15, "category": "prediction"},
-    {"name": "prediction_event_lookup", "priceUsd": 0.05, "category": "prediction"},
-    {"name": "prediction_portfolio_hedge", "priceUsd": 0.25, "category": "prediction"},
-    {"name": "prediction_volume_anomaly", "priceUsd": 0.20, "category": "prediction"},
-    {"name": "prediction_sentiment_composite", "priceUsd": 0.30, "category": "prediction"},
-    {"name": "prediction_upcoming_events", "priceUsd": 0.10, "category": "prediction"},
-    {"name": "sol_jupiter_quote", "priceUsd": 0.03, "category": "solana"},
-    {"name": "sol_token_meta", "priceUsd": 0.02, "category": "solana"},
-    {"name": "sol_staking_apys", "priceUsd": 0.10, "category": "solana"},
-    {"name": "sol_defi_tvl", "priceUsd": 0.10, "category": "solana"},
-    {"name": "sol_new_mints_today", "priceUsd": 0.15, "category": "solana"},
-    {"name": "sol_network_stats", "priceUsd": 0.05, "category": "solana"},
-    {"name": "nft_collection_stats", "priceUsd": 0.05, "category": "nft"},
-    {"name": "nft_volume_leaderboard", "priceUsd": 0.10, "category": "nft"},
-    {"name": "nft_floor_tracker", "priceUsd": 0.05, "category": "nft"},
-    {"name": "nft_rarity_estimate", "priceUsd": 0.15, "category": "nft"},
-    {"name": "nft_market_sentiment", "priceUsd": 0.20, "category": "nft"},
-    {"name": "nft_new_collection_alerts", "priceUsd": 0.15, "category": "nft"},
-    {"name": "market_fear_greed", "priceUsd": 0.05, "category": "sentiment"},
-    {"name": "market_regime_score", "priceUsd": 0.25, "category": "sentiment"},
-    {"name": "stablecoin_flow_snapshot", "priceUsd": 0.10, "category": "sentiment"},
-    {"name": "onchain_activity_index", "priceUsd": 0.15, "category": "sentiment"},
-    {"name": "sentiment_divergence_alerts", "priceUsd": 0.20, "category": "sentiment"},
-    {"name": "macro_event_calendar", "priceUsd": 0.15, "category": "sentiment"},
-    {"name": "daily_crypto_briefing", "priceUsd": 0.50, "category": "premium"},
-    {"name": "token_full_dossier", "priceUsd": 0.40, "category": "premium"},
-    {"name": "tradable_signal_pack", "priceUsd": 0.75, "category": "premium"},
-    {"name": "portfolio_watch_report", "priceUsd": 0.50, "category": "premium"},
-    {"name": "newcoin_radar", "priceUsd": 0.35, "category": "premium"},
-    {"name": "whale_report", "priceUsd": 0.50, "category": "premium"}
+    {
+      "name": "crypto_price_lookup",
+      "priceUsd": 0.05,
+      "category": "market"
+    },
+    {
+      "name": "crypto_market_scan",
+      "priceUsd": 0.1,
+      "category": "market"
+    },
+    {
+      "name": "crypto_portfolio_valuation",
+      "priceUsd": 0.05,
+      "category": "market"
+    },
+    {
+      "name": "crypto_dominance_index",
+      "priceUsd": 0.05,
+      "category": "market"
+    },
+    {
+      "name": "crypto_trend_alerts",
+      "priceUsd": 0.15,
+      "category": "market"
+    },
+    {
+      "name": "defi_tvl_leaderboard",
+      "priceUsd": 0.1,
+      "category": "defi"
+    },
+    {
+      "name": "defi_yield_search",
+      "priceUsd": 0.15,
+      "category": "defi"
+    },
+    {
+      "name": "defi_protocol_status",
+      "priceUsd": 0.05,
+      "category": "defi"
+    },
+    {
+      "name": "defi_category_breakdown",
+      "priceUsd": 0.1,
+      "category": "defi"
+    },
+    {
+      "name": "defi_anomalous_volume_detector",
+      "priceUsd": 0.2,
+      "category": "defi"
+    },
+    {
+      "name": "onchain_gas_tracker",
+      "priceUsd": 0.02,
+      "category": "onchain"
+    },
+    {
+      "name": "onchain_token_info",
+      "priceUsd": 0.03,
+      "category": "onchain"
+    },
+    {
+      "name": "onchain_holder_distribution",
+      "priceUsd": 0.1,
+      "category": "onchain"
+    },
+    {
+      "name": "onchain_network_health",
+      "priceUsd": 0.05,
+      "category": "onchain"
+    },
+    {
+      "name": "onchain_usdc_flow_analysis",
+      "priceUsd": 0.15,
+      "category": "onchain"
+    },
+    {
+      "name": "onchain_base_ecosystem_stats",
+      "priceUsd": 0.1,
+      "category": "onchain"
+    },
+    {
+      "name": "dex_trending_pools",
+      "priceUsd": 0.1,
+      "category": "dex"
+    },
+    {
+      "name": "dex_pool_lookup",
+      "priceUsd": 0.05,
+      "category": "dex"
+    },
+    {
+      "name": "dexscreener_token_lookup",
+      "priceUsd": 0.03,
+      "category": "dex"
+    },
+    {
+      "name": "dex_token_search",
+      "priceUsd": 0.05,
+      "category": "dex"
+    },
+    {
+      "name": "dex_volume_leaderboard",
+      "priceUsd": 0.1,
+      "category": "dex"
+    },
+    {
+      "name": "dex_new_pairs_today",
+      "priceUsd": 0.15,
+      "category": "dex"
+    },
+    {
+      "name": "token_security_scan",
+      "priceUsd": 0.15,
+      "category": "security"
+    },
+    {
+      "name": "token_holders_concentration",
+      "priceUsd": 0.2,
+      "category": "security"
+    },
+    {
+      "name": "airdrop_eligibility_check",
+      "priceUsd": 0.1,
+      "category": "security"
+    },
+    {
+      "name": "new_token_launches",
+      "priceUsd": 0.15,
+      "category": "security"
+    },
+    {
+      "name": "whale_tracker_alerts",
+      "priceUsd": 0.25,
+      "category": "security"
+    },
+    {
+      "name": "token_contract_verification",
+      "priceUsd": 0.05,
+      "category": "security"
+    },
+    {
+      "name": "hl_funding_rate",
+      "priceUsd": 0.05,
+      "category": "perpetuals"
+    },
+    {
+      "name": "hl_open_interest",
+      "priceUsd": 0.05,
+      "category": "perpetuals"
+    },
+    {
+      "name": "hl_perp_price",
+      "priceUsd": 0.02,
+      "category": "perpetuals"
+    },
+    {
+      "name": "hl_liquidation_levels",
+      "priceUsd": 0.1,
+      "category": "perpetuals"
+    },
+    {
+      "name": "hl_market_sentiment",
+      "priceUsd": 0.2,
+      "category": "perpetuals"
+    },
+    {
+      "name": "hl_top_movers",
+      "priceUsd": 0.1,
+      "category": "perpetuals"
+    },
+    {
+      "name": "bridge_volume_leaderboard",
+      "priceUsd": 0.1,
+      "category": "bridges"
+    },
+    {
+      "name": "bridge_route_comparison",
+      "priceUsd": 0.15,
+      "category": "bridges"
+    },
+    {
+      "name": "l2_tvl_distribution",
+      "priceUsd": 0.1,
+      "category": "bridges"
+    },
+    {
+      "name": "chain_cost_comparison",
+      "priceUsd": 0.1,
+      "category": "bridges"
+    },
+    {
+      "name": "crosschain_asset_tracking",
+      "priceUsd": 0.15,
+      "category": "bridges"
+    },
+    {
+      "name": "bridge_security_rating",
+      "priceUsd": 0.1,
+      "category": "bridges"
+    },
+    {
+      "name": "prediction_market_scan",
+      "priceUsd": 0.15,
+      "category": "prediction"
+    },
+    {
+      "name": "prediction_event_lookup",
+      "priceUsd": 0.05,
+      "category": "prediction"
+    },
+    {
+      "name": "prediction_portfolio_hedge",
+      "priceUsd": 0.25,
+      "category": "prediction"
+    },
+    {
+      "name": "prediction_volume_anomaly",
+      "priceUsd": 0.2,
+      "category": "prediction"
+    },
+    {
+      "name": "prediction_sentiment_composite",
+      "priceUsd": 0.3,
+      "category": "prediction"
+    },
+    {
+      "name": "prediction_upcoming_events",
+      "priceUsd": 0.1,
+      "category": "prediction"
+    },
+    {
+      "name": "sol_jupiter_quote",
+      "priceUsd": 0.03,
+      "category": "solana"
+    },
+    {
+      "name": "sol_token_meta",
+      "priceUsd": 0.02,
+      "category": "solana"
+    },
+    {
+      "name": "sol_staking_apys",
+      "priceUsd": 0.1,
+      "category": "solana"
+    },
+    {
+      "name": "sol_defi_tvl",
+      "priceUsd": 0.1,
+      "category": "solana"
+    },
+    {
+      "name": "sol_new_mints_today",
+      "priceUsd": 0.15,
+      "category": "solana"
+    },
+    {
+      "name": "sol_network_stats",
+      "priceUsd": 0.05,
+      "category": "solana"
+    },
+    {
+      "name": "nft_collection_stats",
+      "priceUsd": 0.05,
+      "category": "nft"
+    },
+    {
+      "name": "nft_volume_leaderboard",
+      "priceUsd": 0.1,
+      "category": "nft"
+    },
+    {
+      "name": "nft_floor_tracker",
+      "priceUsd": 0.05,
+      "category": "nft"
+    },
+    {
+      "name": "nft_rarity_estimate",
+      "priceUsd": 0.15,
+      "category": "nft"
+    },
+    {
+      "name": "nft_market_sentiment",
+      "priceUsd": 0.2,
+      "category": "nft"
+    },
+    {
+      "name": "nft_new_collection_alerts",
+      "priceUsd": 0.15,
+      "category": "nft"
+    },
+    {
+      "name": "market_fear_greed",
+      "priceUsd": 0.05,
+      "category": "sentiment"
+    },
+    {
+      "name": "market_regime_score",
+      "priceUsd": 0.25,
+      "category": "sentiment"
+    },
+    {
+      "name": "stablecoin_flow_snapshot",
+      "priceUsd": 0.1,
+      "category": "sentiment"
+    },
+    {
+      "name": "onchain_activity_index",
+      "priceUsd": 0.15,
+      "category": "sentiment"
+    },
+    {
+      "name": "sentiment_divergence_alerts",
+      "priceUsd": 0.2,
+      "category": "sentiment"
+    },
+    {
+      "name": "macro_event_calendar",
+      "priceUsd": 0.15,
+      "category": "sentiment"
+    },
+    {
+      "name": "daily_crypto_briefing",
+      "priceUsd": 0.5,
+      "category": "premium"
+    },
+    {
+      "name": "token_full_dossier",
+      "priceUsd": 0.4,
+      "category": "premium"
+    },
+    {
+      "name": "tradable_signal_pack",
+      "priceUsd": 0.75,
+      "category": "premium"
+    },
+    {
+      "name": "portfolio_watch_report",
+      "priceUsd": 0.5,
+      "category": "premium"
+    },
+    {
+      "name": "newcoin_radar",
+      "priceUsd": 0.35,
+      "category": "premium"
+    },
+    {
+      "name": "whale_report",
+      "priceUsd": 0.5,
+      "category": "premium"
+    },
+    {
+      "name": "sports_live_scoreboard",
+      "priceUsd": 0.05,
+      "category": "sports"
+    },
+    {
+      "name": "sports_schedule_lookup",
+      "priceUsd": 0.05,
+      "category": "sports"
+    },
+    {
+      "name": "sports_team_standings",
+      "priceUsd": 0.1,
+      "category": "sports"
+    },
+    {
+      "name": "sports_game_boxscore",
+      "priceUsd": 0.1,
+      "category": "sports"
+    },
+    {
+      "name": "sports_events_recent",
+      "priceUsd": 0.1,
+      "category": "sports"
+    },
+    {
+      "name": "sports_events_upcoming",
+      "priceUsd": 0.1,
+      "category": "sports"
+    },
+    {
+      "name": "sports_sport_digest",
+      "priceUsd": 0.25,
+      "category": "sports"
+    },
+    {
+      "name": "sports_league_routine",
+      "priceUsd": 0.2,
+      "category": "sports"
+    },
+    {
+      "name": "weather_current",
+      "priceUsd": 0.02,
+      "category": "weather"
+    },
+    {
+      "name": "weather_forecast",
+      "priceUsd": 0.05,
+      "category": "weather"
+    },
+    {
+      "name": "weather_geocode",
+      "priceUsd": 0.02,
+      "category": "weather"
+    },
+    {
+      "name": "weather_aqi_check",
+      "priceUsd": 0.05,
+      "category": "weather"
+    },
+    {
+      "name": "weather_risk_flags",
+      "priceUsd": 0.1,
+      "category": "weather"
+    },
+    {
+      "name": "city_climate_brief",
+      "priceUsd": 0.15,
+      "category": "weather"
+    },
+    {
+      "name": "fx_rate_lookup",
+      "priceUsd": 0.02,
+      "category": "weather"
+    },
+    {
+      "name": "fx_pair_convert",
+      "priceUsd": 0.05,
+      "category": "weather"
+    }
   ]
 }

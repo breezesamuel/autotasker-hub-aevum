@@ -33,6 +33,8 @@ FILES=(
   "lib/utils-tools-level45-nft.js"
   "lib/utils-tools-level46-sentiment.js"
   "lib/utils-tools-level47-premium.js"
+  "lib/utils-tools-level48-sports.js"
+  "lib/utils-tools-level49-weather.js"
 )
 for f in "${FILES[@]}"; do
   echo "  scp $f → $SERVER:$APP_DIR/$(basename $f)"
@@ -78,8 +80,8 @@ import sys,json
 d=json.load(sys.stdin)
 print('  toolCount:', d.get('toolCount'))
 print('  protocol:', d.get('protocol'))
-assert d.get('toolCount',0) >= 167, 'Expected >= 167 tools, got ' + str(d.get('toolCount'))
-print('  OK All 70 crypto endpoints registered in MCP')
+assert d.get('toolCount',0) >= 183, 'Expected >= 183 tools, got ' + str(d.get('toolCount'))
+print('  OK All 86 data endpoints registered in MCP')
 \"
 echo '  Checking discovery files...'
 python3 -c \"
@@ -88,7 +90,7 @@ o=json.load(open('$APP_DIR/openapi.json'))
 print('  openapi paths:', len(o['paths']))
 g=json.load(open('$APP_DIR/glama.json'))
 print('  glama tools:', len(g['tools']))
-assert len(o['paths']) >= 160, 'openapi missing crypto endpoints'
+assert len(o['paths']) >= 185, 'openapi missing data endpoints'
 \"
 echo '  Checking llms.txt...'
 grep -c '/api/x402/' '$APP_DIR/llms.txt' | xargs echo '  llms endpoint lines:'
@@ -100,7 +102,7 @@ node "$LOCAL_REPO/scripts-prod/register-x402scan.js" || echo '  x402scan re-regi
 
 echo ""
 echo "=== DEPLOYMENT COMPLETE ==="
-echo "Expected: toolCount ~155, openapi 162 paths, x402scan ~162 resources"
+echo "Expected: toolCount ~183, openapi 190 paths, x402scan ~190 resources"
 echo "Verify: curl https://autotasker.highkingflower.com/api/status | grep toolCount"
 echo ""
 echo "New crypto endpoint examples:"

@@ -27,6 +27,8 @@ var modules = {
   L45: require('../lib/utils-tools-level45-nft'),
   L46: require('../lib/utils-tools-level46-sentiment'),
   L47: require('../lib/utils-tools-level47-premium'),
+  L48: require('../lib/utils-tools-level48-sports'),
+  L49: require('../lib/utils-tools-level49-weather'),
 };
 console.log = _realLog;
 
@@ -89,7 +91,7 @@ function buildSpec() {
     info: {
       title: 'AutoTasker Hub — Crypto & Digital Asset Data API',
       version: '2.0',
-      description: '78 pay-per-call x402 endpoints: 20 China data + 58 crypto/digital asset. All on Base USDC via PayAI facilitator.',
+      description: '86 pay-per-call x402 data endpoints beyond the base catalog: 70 crypto/digital-asset + 16 sports/weather/FX (ESPN, Open-Meteo, ExchangeRate-API). All on Base USDC via PayAI facilitator.',
       contact: { name: 'AutoTasker Hub', url: BASE }
     },
     servers: [{ url: BASE, description: 'Production (Base USDC)' }],
@@ -106,6 +108,8 @@ function buildSpec() {
       { name: 'L45', description: 'NFT & Collectibles Data' },
       { name: 'L46', description: 'Market Sentiment & On-chain Composite' },
       { name: 'L47', description: 'Premium Bundled Briefings (high-ARPU)' },
+      { name: 'L48', description: 'Sports Live Data (ESPN, free)' },
+      { name: 'L49', description: 'Weather, Air Quality & FX (Open-Meteo, ExchangeRate-API)' },
     ],
     paths: paths,
     'x-stats': {

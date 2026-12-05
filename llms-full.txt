@@ -1,14 +1,14 @@
 # AutoTasker Hub
 
-Pay-per-call data API for AI agents over the x402 protocol. 162 endpoints total:
-20 China social/trending data + 58 crypto/digital-asset data + 84 utility endpoints.
+Pay-per-call data API for AI agents over the x402 protocol. 190 endpoints total:
+20 China social/trending data + 86 crypto/sports/weather data + 84 utility endpoints.
 All paid calls settle in USDC on Base mainnet (eip155:8453) via the PayAI facilitator.
 No API key, no signup — send an x402 payment signature with the request.
 
 ## Discovery
 - GET /.well-known/x402 — x402 service discovery document
-- GET /.well-known/mcp.json — MCP server discovery (81 tools)
-- GET /openapi.json — OpenAPI 3.0 spec (162 endpoints)
+- GET /.well-known/mcp.json — MCP server discovery (109 tools)
+- GET /openapi.json — OpenAPI 3.0 spec (190 endpoints)
 - POST /mcp — MCP JSON-RPC: initialize / tools/list / tools/call
 - GET /api/x402/proof — on-chain settlement proof (authoritative)
 - GET /api/status — health check
@@ -18,7 +18,7 @@ Network: eip155:8453 (Base) · Asset: USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA
 PayTo: 0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C · Facilitator: https://facilitator.payai.network
 Unpaid calls return HTTP 402 with a PAYMENT-REQUIRED header. Retry with a valid PAYMENT-SIGNATURE header.
 
-## Crypto & Digital Asset Endpoints (58)
+## Crypto & Digital Asset Data + Sports/Weather Endpoints (86)
 All crypto tools are read-only metadata APIs. Prices in USDC per call.
 
 ### Crypto Market Intelligence (CoinGecko)
@@ -114,6 +114,26 @@ All crypto tools are read-only metadata APIs. Prices in USDC per call.
 - GET /api/x402/portfolio_watch_report ($0.50) — [PREMIUM] Multi-asset valuation + regime context + suggested hedges for a holdings list | params: holdings (required)
 - GET /api/x402/newcoin_radar ($0.35) — [PREMIUM] Early-mover pack: new mints + first DEX pools + instant security flags | params: chain
 - GET /api/x402/whale_report ($0.50) — [PREMIUM] Large-activity report: big transfers + open-interest + funding, cross-sourced | params: token, min_usd
+
+### Sports Live Data (ESPN, free)
+- GET /api/x402/sports_live_scoreboard ($0.05) — [SPORTS] Live scoreboard for a league (ESPN). Supported slugs: nba, nhl, mlb, nfl, eng.1 (EPL), espn slug forms like basketball/nba | params: sport
+- GET /api/x402/sports_schedule_lookup ($0.05) — [SPORTS] Game schedule for a date (ESPN scoreboard?dates=) | params: sport, date (required)
+- GET /api/x402/sports_team_standings ($0.10) — [SPORTS] League standings table (ESPN v2): NBA, EPL (eng.1), NHL | params: league
+- GET /api/x402/sports_game_boxscore ($0.10) — [SPORTS] Single game detail via ESPN scoreboard id filter | params: sport, event_id (required)
+- GET /api/x402/sports_events_recent ($0.10) — [SPORTS] Completed/in-progress games over the last N days for a league (ESPN scoreboard by date) | params: sport, days
+- GET /api/x402/sports_events_upcoming ($0.10) — [SPORTS] Games scheduled for the next N days for a league (ESPN scoreboard by date) | params: sport, days
+- GET /api/x402/sports_sport_digest ($0.25) — [SPORTS] Multi-league digest: NBA + EPL + NHL live scoreboards in one call (premium composite)
+- GET /api/x402/sports_league_routine ($0.20) — [SPORTS] League routine pack: standings + next events digest for one league (premium composite) | params: league
+
+### Weather, Air Quality & FX (Open-Meteo, ExchangeRate-API)
+- GET /api/x402/weather_current ($0.02) — [WEATHER] Current conditions (temp, humidity, wind) at a latitude/longitude (Open-Meteo) | params: latitude (required), longitude (required)
+- GET /api/x402/weather_forecast ($0.05) — [WEATHER] Daily forecast 1-14 days: high/low, weathercode, precipitation probability, max wind (Open-Meteo) | params: latitude (required), longitude (required), days
+- GET /api/x402/weather_geocode ($0.02) — [WEATHER] Resolve a place name to lat/lon + population (Open-Meteo geocoding) | params: place (required), count
+- GET /api/x402/weather_aqi_check ($0.05) — [WEATHER] Current air quality: PM10, ozone, NO2, SO2, CO at a lat/lon (Open-Meteo AQ) | params: latitude (required), longitude (required)
+- GET /api/x402/weather_risk_flags ($0.10) — [WEATHER] Risk flags for a location: heavy-rain, high-wind, heat, cold, poor-air quality (composite of forecast + AQ) | params: latitude (required), longitude (required), days
+- GET /api/x402/city_climate_brief ($0.15) — [WEATHER] City climate brief: geocode + current + N-day forecast + air quality in one call (premium composite) | params: place (required), days
+- GET /api/x402/fx_rate_lookup ($0.02) — [FX] Live currency rates vs a base currency (ExchangeRate-API daily feed, free) | params: base, currencies
+- GET /api/x402/fx_pair_convert ($0.05) — [FX] Convert an amount between two currencies using the daily free FX feed | params: amount (required), from, to
 
 ## Free samples
 - GET /api/x402/sample?limit=N — sample China trending data (no payment)

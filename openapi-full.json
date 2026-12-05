@@ -3,7 +3,7 @@
   "info": {
     "title": "AutoTasker Hub — Crypto & Digital Asset Data API",
     "version": "2.0",
-    "description": "Real Chinese social-data and market-intelligence endpoints payable per call by AI agents via x402 USDC on Base mainnet. Settlement goes only to the published treasury payTo. | 78 pay-per-call x402 endpoints: 20 China data + 58 crypto/digital asset. All on Base USDC via PayAI facilitator.",
+    "description": "86 pay-per-call x402 data endpoints beyond the base catalog: 70 crypto/digital-asset + 16 sports/weather/FX (ESPN, Open-Meteo, ExchangeRate-API). All on Base USDC via PayAI facilitator.",
     "x-guidance": "CHINA TRENDING DATA API. Pick by task: (1) Broad China hot search across Weibo/Zhihu/Douban/Bilibili -> GET /api/x402/hotlist. (2) One named platform: Baidu -> /api/x402/util/baidu_hot, Douyin -> /api/x402/util/douyin_hot, NetEase -> /api/x402/util/netease_hot, Juejin/ITHome -> respective /api/x402/util/<name>. (3) Market/stock pulse -> /api/x402/util/eastmoney_ashare or /api/x402/util/tencent_quote. (4) One-shot digest report -> GET /api/x402/daily_report; targeted keyword scan -> GET /api/x402/search. (5) Any developer utility (hash/uuid/base64/time/json/url/jwt/fx/weather/ip/arxiv/pubmed) -> GET /api/x402/util/<name>. Unpaid calls return 402 with an x402 challenge; sign exact quoted amount in Base USDC and retry with PAYMENT-SIGNATURE header. FREE sample: GET /api/x402/sample. MCP: POST /mcp/tools/call {name, arguments}. Semantic demand: (6) is a brand/topic trending in China -> GET /api/x402/util/trending_check?q=<brand> ($0.02); cross-platform consensus -> GET /api/x402/util/cross_platform ($0.02); cheapest entry -> GET /api/x402/util/cn_hot_quick ($0.005). Via agent402 route-execute pass include:\"external\" + task phrase to reach these external endpoints. Proof: /api/x402/proof.",
     "contact": {
       "name": "AutoTasker Hub",
@@ -11036,6 +11036,1091 @@
           "facilitator": "https://facilitator.payai.network"
         }
       }
+    },
+    "/api/x402/sports_live_scoreboard": {
+      "get": {
+        "operationId": "sports_live_scoreboard",
+        "summary": "[SPORTS] Live scoreboard for a league (ESPN). Supported slugs: nba, nhl, mlb, nfl, eng.1 (EPL), espn slug forms like basketball/nba",
+        "tags": [
+          "sports"
+        ],
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "ESPN sport/league slug, e.g. basketball/nba, soccer/eng.1, hockey/nhl"
+            },
+            "example": "basketball/nba"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.05,
+          "price_atomic": 50000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/sports_schedule_lookup": {
+      "get": {
+        "operationId": "sports_schedule_lookup",
+        "summary": "[SPORTS] Game schedule for a date (ESPN scoreboard?dates=)",
+        "tags": [
+          "sports"
+        ],
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "basketball/nba"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "YYYYMMDD, e.g. 20261205"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.05,
+          "price_atomic": 50000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/sports_team_standings": {
+      "get": {
+        "operationId": "sports_team_standings",
+        "summary": "[SPORTS] League standings table (ESPN v2): NBA, EPL (eng.1), NHL",
+        "tags": [
+          "sports"
+        ],
+        "parameters": [
+          {
+            "name": "league",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "nba | nhl | eng.1"
+            },
+            "example": "nba"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.1,
+          "price_atomic": 100000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/sports_game_boxscore": {
+      "get": {
+        "operationId": "sports_game_boxscore",
+        "summary": "[SPORTS] Single game detail via ESPN scoreboard id filter",
+        "tags": [
+          "sports"
+        ],
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "basketball/nba"
+          },
+          {
+            "name": "event_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "ESPN event id (from scoreboard)"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.1,
+          "price_atomic": 100000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/sports_events_recent": {
+      "get": {
+        "operationId": "sports_events_recent",
+        "summary": "[SPORTS] Completed/in-progress games over the last N days for a league (ESPN scoreboard by date)",
+        "tags": [
+          "sports"
+        ],
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "ESPN sport/league slug, e.g. basketball/nba, soccer/eng.1, hockey/nhl"
+            },
+            "example": "basketball/nba"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "look-back window in days (1-4)"
+            },
+            "example": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.1,
+          "price_atomic": 100000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/sports_events_upcoming": {
+      "get": {
+        "operationId": "sports_events_upcoming",
+        "summary": "[SPORTS] Games scheduled for the next N days for a league (ESPN scoreboard by date)",
+        "tags": [
+          "sports"
+        ],
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "ESPN sport/league slug, e.g. basketball/nba, soccer/eng.1, hockey/nhl"
+            },
+            "example": "soccer/eng.1"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "forward window in days (1-4)"
+            },
+            "example": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.1,
+          "price_atomic": 100000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/sports_sport_digest": {
+      "get": {
+        "operationId": "sports_sport_digest",
+        "summary": "[SPORTS] Multi-league digest: NBA + EPL + NHL live scoreboards in one call (premium composite)",
+        "tags": [
+          "sports"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.25,
+          "price_atomic": 250000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/sports_league_routine": {
+      "get": {
+        "operationId": "sports_league_routine",
+        "summary": "[SPORTS] League routine pack: standings + next events digest for one league (premium composite)",
+        "tags": [
+          "sports"
+        ],
+        "parameters": [
+          {
+            "name": "league",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "nba | nhl | eng.1"
+            },
+            "example": "nba"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.2,
+          "price_atomic": 200000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/weather_current": {
+      "get": {
+        "operationId": "weather_current",
+        "summary": "[WEATHER] Current conditions (temp, humidity, wind) at a latitude/longitude (Open-Meteo)",
+        "tags": [
+          "weather"
+        ],
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.02,
+          "price_atomic": 20000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/weather_forecast": {
+      "get": {
+        "operationId": "weather_forecast",
+        "summary": "[WEATHER] Daily forecast 1-14 days: high/low, weathercode, precipitation probability, max wind (Open-Meteo)",
+        "tags": [
+          "weather"
+        ],
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "1-14"
+            },
+            "example": 7
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.05,
+          "price_atomic": 50000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/weather_geocode": {
+      "get": {
+        "operationId": "weather_geocode",
+        "summary": "[WEATHER] Resolve a place name to lat/lon + population (Open-Meteo geocoding)",
+        "tags": [
+          "weather"
+        ],
+        "parameters": [
+          {
+            "name": "place",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Place name, e.g. \"Beijing\""
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            },
+            "example": 5
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.02,
+          "price_atomic": 20000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/weather_aqi_check": {
+      "get": {
+        "operationId": "weather_aqi_check",
+        "summary": "[WEATHER] Current air quality: PM10, ozone, NO2, SO2, CO at a lat/lon (Open-Meteo AQ)",
+        "tags": [
+          "weather"
+        ],
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.05,
+          "price_atomic": 50000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/weather_risk_flags": {
+      "get": {
+        "operationId": "weather_risk_flags",
+        "summary": "[WEATHER] Risk flags for a location: heavy-rain, high-wind, heat, cold, poor-air quality (composite of forecast + AQ)",
+        "tags": [
+          "weather"
+        ],
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "horizon 1-14"
+            },
+            "example": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.1,
+          "price_atomic": 100000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/city_climate_brief": {
+      "get": {
+        "operationId": "city_climate_brief",
+        "summary": "[WEATHER] City climate brief: geocode + current + N-day forecast + air quality in one call (premium composite)",
+        "tags": [
+          "weather"
+        ],
+        "parameters": [
+          {
+            "name": "place",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "City name, e.g. \"Berlin\""
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": ""
+            },
+            "example": 7
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.15,
+          "price_atomic": 150000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/fx_rate_lookup": {
+      "get": {
+        "operationId": "fx_rate_lookup",
+        "summary": "[FX] Live currency rates vs a base currency (ExchangeRate-API daily feed, free)",
+        "tags": [
+          "weather"
+        ],
+        "parameters": [
+          {
+            "name": "base",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "USD"
+          },
+          {
+            "name": "currencies",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "description": "e.g. [\"EUR\",\"CNY\",\"JPY\",\"HKD\"]"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.02,
+          "price_atomic": 20000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
+    },
+    "/api/x402/fx_pair_convert": {
+      "get": {
+        "operationId": "fx_pair_convert",
+        "summary": "[FX] Convert an amount between two currencies using the daily free FX feed",
+        "tags": [
+          "weather"
+        ],
+        "parameters": [
+          {
+            "name": "amount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "description": ""
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "USD"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": ""
+            },
+            "example": "CNY"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — returns structured JSON data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 protocol)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepts": {
+                      "type": "array"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "price_usd": 0.05,
+          "price_atomic": 50000,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb9A9E6d9C4Ad1635aA685bba2e235A515A94773C",
+          "facilitator": "https://facilitator.payai.network"
+        }
+      }
     }
   },
   "tags": [
@@ -11086,14 +12171,23 @@
     {
       "name": "L47",
       "description": "Premium Bundled Briefings (high-ARPU)"
+    },
+    {
+      "name": "sports",
+      "description": "Sports Live Data (ESPN, free)"
+    },
+    {
+      "name": "weather",
+      "description": "Weather, Air Quality & FX (Open-Meteo, ExchangeRate-API)"
     }
   ],
   "x-stats": {
-    "total_endpoints": 174,
+    "total_endpoints": 190,
     "categories": 12,
     "price_range": "$0.02-$0.30 USDC/call",
     "network": "Base (eip155:8453)",
     "payment": "x402 EIP-3009 USDC",
-    "crypto_endpoints": 70
+    "crypto_endpoints": 86,
+    "data_endpoints": 86
   }
 }
