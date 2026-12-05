@@ -103,13 +103,13 @@ jobs:
           curl -sf http://localhost:8795/api/status | python3 -c "
           import sys,json
           d=json.load(sys.stdin)
-          tc=d.get('toolCount',0)
-          print('  toolCount:', tc)
-          print('  protocol:', d.get('protocol'))
+          tc=d.get(\"toolCount\",0)
+          print(\"  toolCount:\", tc)
+          print(\"  protocol:\", d.get(\"protocol\"))
           if tc < 180:
-            print('  WARN expected ~183 data tools, got ' + str(tc))
+            print(\"  WARN expected ~183 data tools, got \" + str(tc))
             sys.exit(1)
-          print('  OK all data endpoints registered')
+          print(\"  OK all data endpoints registered\")
           "
           python3 -c "
           import json
@@ -117,7 +117,9 @@ jobs:
           g=json.load(open(\"/www/autotasker/app/glama.json\"))
           print(\"  openapi paths:\", len(o[\"paths\"]))
           print(\"  glama tools:\", len(g[\"tools\"]))
-          assert len(o[\"paths\"]) >= 185, \"openapi missing data endpoints\"
+          if len(o[\"paths\"]) < 185:
+            print(\"  WARN openapi expected ~190 paths\")
+            sys.exit(1)
           "
           '
 
