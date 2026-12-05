@@ -79,7 +79,7 @@ jobs:
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new llms-full.txt "$USER@$ECS:$APP/llms.txt"
           echo "core + discovery uploaded"
 
-      - name: Restart live server (safe: verify pid cwd before killing)
+      - name: "Restart live server (safe, verify pid cwd before killing)"
         run: |
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" '
           set -e
