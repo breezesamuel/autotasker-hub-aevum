@@ -44,30 +44,14 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o BatchMode=yes \
             "$USER@$ECS" "echo ECS-SSH-OK $(date -u +%H:%M:%S) && uptime"
 
-      - name: Upload tool modules (L36-L49) into lib/
+      - name: Sync entire lib/ directory (tar pipe, exact match with x402-v4.js)
         run: |
           set -e
-          # Modules are required by x402-v4.js via relative './utils-tools-...' which
-          # resolves to /www/autotasker/app/lib/. The original deploy script wrongly
-          # scp'd them to the app root, so they were never picked up. Fix: lib/.
-          for f in \
-            lib/utils-tools-level36-crypto-market.js \
-            lib/utils-tools-level37-defillama.js \
-            lib/utils-tools-level38-onchain.js \
-            lib/utils-tools-level39-dex-token.js \
-            lib/utils-tools-level40-token-security.js \
-            lib/utils-tools-level41-hyperliquid.js \
-            lib/utils-tools-level42-crosschain.js \
-            lib/utils-tools-level43-prediction-markets.js \
-            lib/utils-tools-level44-solana.js \
-            lib/utils-tools-level45-nft.js \
-            lib/utils-tools-level46-sentiment.js \
-            lib/utils-tools-level47-premium.js \
-            lib/utils-tools-level48-sports.js \
-            lib/utils-tools-level49-weather.js ; do
-            scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$f" "$USER@$ECS:$APP/lib/$(basename $f)"
-            echo "uploaded $(basename $f) -> lib/"
-          done
+          # The server lib/ was missing modules (e.g. utils-tools-expanded.js) that
+          # x402-v4.js requires, crashing every fresh start. Sync the complete
+          # local lib/ so the deployed x402-v4.js always finds all its requires.
+          tar -czf - -C . lib | ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new \
+            "$USER@$ECS" "tar -xzf - -C /www/autotasker/app && echo 'lib/ synced: $(ls /www/autotasker/app/lib | wc -l) files'"
 
       - name: Upload core + discovery files
         run: |
