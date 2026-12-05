@@ -1,0 +1,117 @@
+name: Deploy ECS (x402 data API)
+
+# Global solution to the local-IP SSH rate limit: this workflow deploys from
+# GitHub's runner pool (rotating Microsoft IP ranges) to the Aliyun ECS box.
+# The private key lives in repo secret ECS_DEPLOY_KEY (never in the repo).
+#
+# Triggers:
+#   - manual (workflow_dispatch)
+#   - push to main touching deploy-relevant files
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/utils-tools-level*.js'
+      - 'lib/x402-v4.js'
+      - 'lib/mcp-discovery.js'
+      - 'openapi-full.json'
+      - 'glama.json'
+      - 'llms-full.txt'
+      - '.github/workflows/deploy-ecs.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ECS: "8.155.53.12"
+      USER: "root"
+      APP: "/www/autotasker/app"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup SSH key from secret
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.ECS_DEPLOY_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$ECS" >> ~/.ssh/known_hosts 2>/dev/null || true
+          echo "ssh key ready; known_hosts $(wc -l < ~/.ssh/known_hosts) lines"
+
+      - name: Probe SSH reachability
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o BatchMode=yes \
+            "$USER@$ECS" "echo ECS-SSH-OK $(date -u +%H:%M:%S) && uptime"
+
+      - name: Upload tool modules (L36-L49)
+        run: |
+          set -e
+          for f in \
+            lib/utils-tools-level36-crypto-market.js \
+            lib/utils-tools-level37-defillama.js \
+            lib/utils-tools-level38-onchain.js \
+            lib/utils-tools-level39-dex-token.js \
+            lib/utils-tools-level40-token-security.js \
+            lib/utils-tools-level41-hyperliquid.js \
+            lib/utils-tools-level42-crosschain.js \
+            lib/utils-tools-level43-prediction-markets.js \
+            lib/utils-tools-level44-solana.js \
+            lib/utils-tools-level45-nft.js \
+            lib/utils-tools-level46-sentiment.js \
+            lib/utils-tools-level47-premium.js \
+            lib/utils-tools-level48-sports.js \
+            lib/utils-tools-level49-weather.js ; do
+            scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$f" "$USER@$ECS:$APP/$(basename $f)"
+            echo "uploaded $(basename $f)"
+          done
+
+      - name: Upload core + discovery files
+        run: |
+          set -e
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new lib/x402-v4.js "$USER@$ECS:$APP/lib/x402-v4.js"
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new lib/mcp-discovery.js "$USER@$ECS:$APP/lib/mcp-discovery.js"
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new openapi-full.json "$USER@$ECS:$APP/openapi.json"
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new glama.json "$USER@$ECS:$APP/glama.json"
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new llms-full.txt "$USER@$ECS:$APP/llms.txt"
+          echo "core + discovery uploaded"
+
+      - name: Restart service
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" \
+            "systemctl restart autotasker && sleep 5 && systemctl is-active autotasker"
+
+      - name: Verify toolCount + discovery
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" '
+          set -e
+          curl -sf http://localhost:8795/api/status | python3 -c "
+          import sys,json
+          d=json.load(sys.stdin)
+          print(\"  toolCount:\", d.get(\"toolCount\"))
+          print(\"  protocol:\", d.get(\"protocol\"))
+          assert d.get(\"toolCount\",0) >= 183, \"Expected >= 183 tools, got \" + str(d.get(\"toolCount\"))
+          print(\"  OK all data endpoints registered\")
+          "
+          python3 -c "
+          import json
+          o=json.load(open(\"/www/autotasker/app/openapi.json\"))
+          g=json.load(open(\"/www/autotasker/app/glama.json\"))
+          print(\"  openapi paths:\", len(o[\"paths\"]))
+          print(\"  glama tools:\", len(g[\"tools\"]))
+          assert len(o[\"paths\"]) >= 185, \"openapi missing data endpoints\"
+          "
+          '
+
+      - name: Re-register on x402scan
+        run: |
+          node scripts-prod/register-x402scan.js || echo "x402scan re-register failed (non-fatal)"
+
+      - name: Public status check
+        run: |
+          sleep 5
+          curl -sf https://autotasker.highkingflower.com/api/status | python3 -c "
+          import sys,json
+          d=json.load(sys.stdin)
+          print('public toolCount:', d.get('toolCount'), 'status:', d.get('status'))
+          "
