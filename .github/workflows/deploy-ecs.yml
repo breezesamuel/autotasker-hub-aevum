@@ -44,9 +44,12 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o BatchMode=yes \
             "$USER@$ECS" "echo ECS-SSH-OK $(date -u +%H:%M:%S) && uptime"
 
-      - name: Upload tool modules (L36-L49)
+      - name: Upload tool modules (L36-L49) into lib/
         run: |
           set -e
+          # Modules are required by x402-v4.js via relative './utils-tools-...' which
+          # resolves to /www/autotasker/app/lib/. The original deploy script wrongly
+          # scp'd them to the app root, so they were never picked up. Fix: lib/.
           for f in \
             lib/utils-tools-level36-crypto-market.js \
             lib/utils-tools-level37-defillama.js \
@@ -62,8 +65,8 @@ jobs:
             lib/utils-tools-level47-premium.js \
             lib/utils-tools-level48-sports.js \
             lib/utils-tools-level49-weather.js ; do
-            scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$f" "$USER@$ECS:$APP/$(basename $f)"
-            echo "uploaded $(basename $f)"
+            scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$f" "$USER@$ECS:$APP/lib/$(basename $f)"
+            echo "uploaded $(basename $f) -> lib/"
           done
 
       - name: Upload core + discovery files
@@ -99,19 +102,20 @@ jobs:
       - name: Diagnose service + deployed files
         run: |
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" '
-          echo "--- systemd unit ---"
-          systemctl cat autotasker 2>/dev/null | head -30
-          echo "--- service state ---"
-          systemctl is-active autotasker || true
-          systemctl status autotasker --no-pager | head -8 || true
-          echo "--- node processes ---"
-          ps -eo pid,ppid,etime,cmd | grep -E "node|autotasker" | grep -v grep | head -10
-          echo "--- listening on 8795 ---"
-          (ss -ltnp 2>/dev/null | grep 8795 || netstat -ltnp 2>/dev/null | grep 8795 || echo "no ss/netstat match")
-          echo "--- deployed file mtimes ---"
-          ls -la /www/autotasker/app/lib/utils-tools-level49-weather.js 2>/dev/null || echo "L49 FILE MISSING"
-          ls -la /www/autotasker/app/lib/utils-tools-level36-crypto-market.js 2>/dev/null || echo "L36 FILE MISSING"
-          ls -la /www/autotasker/app/lib/x402-v4.js 2>/dev/null
+          echo "--- 8795 holder (pid / ppid / cmdline / cwd) ---"
+          pid=$(ss -ltnp 2>/dev/null | grep 8795 | sed -n "s/.*pid=\([0-9]*\).*/\1/p" | head -1)
+          echo "server pid on 8795: $pid"
+          if [ -n "$pid" ]; then
+            ps -o pid,ppid,etime,cmd -p "$pid" || true
+            echo "cwd: $(readlink -f /proc/$pid/cwd 2>/dev/null)"
+            echo "cmdline: $(tr "\0" " " < /proc/$pid/cmdline 2>/dev/null)"
+          fi
+          echo "--- pm2? ---"
+          (command -v pm2 >/dev/null && pm2 list 2>/dev/null | head -20) || echo "pm2 not found"
+          echo "--- module location check ---"
+          echo "in lib/: $(ls /www/autotasker/app/lib/utils-tools-level49-weather.js 2>/dev/null && echo present || echo MISSING)"
+          echo "in root: $(ls /www/autotasker/app/utils-tools-level49-weather.js 2>/dev/null && echo present || echo MISSING)"
+          echo "lib L36: $(ls /www/autotasker/app/lib/utils-tools-level36-crypto-market.js 2>/dev/null && echo present || echo MISSING)"
           echo "--- live toolCount ---"
           curl -sf http://localhost:8795/api/status 2>/dev/null | head -c 300 || echo "api unreachable"
           '
