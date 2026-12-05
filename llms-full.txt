@@ -22,118 +22,118 @@ Unpaid calls return HTTP 402 with a PAYMENT-REQUIRED header. Retry with a valid 
 All crypto tools are read-only metadata APIs. Prices in USDC per call.
 
 ### Crypto Market Intelligence (CoinGecko)
-- GET /api/x402/crypto_price_lookup ($0.05) — [CRYPTO] Live spot prices for any token pair (CoinGecko API) | params: coins (required), vs_currency
-- GET /api/x402/crypto_market_scan ($0.10) — [CRYPTO] Top gainers/losers + volume leaders across crypto market | params: category, limit
-- GET /api/x402/crypto_portfolio_valuation ($0.05) — [CRYPTO] Value a list of token holdings in USD (live prices) | params: holdings (required)
-- GET /api/x402/crypto_dominance_index ($0.05) — [CRYPTO] Market dominance: BTC/ETH share of total market cap + top 10 distribution
-- GET /api/x402/crypto_trend_alerts ($0.15) — [CRYPTO] Detect unusual volume spikes or price moves (>5% in 24h) | params: threshold_pct
+- GET /api/x402/util/crypto_price_lookup ($0.05) — [CRYPTO] Live spot prices for any token pair (CoinGecko API) | params: coins (required), vs_currency
+- GET /api/x402/util/crypto_market_scan ($0.10) — [CRYPTO] Top gainers/losers + volume leaders across crypto market | params: category, limit
+- GET /api/x402/util/crypto_portfolio_valuation ($0.05) — [CRYPTO] Value a list of token holdings in USD (live prices) | params: holdings (required)
+- GET /api/x402/util/crypto_dominance_index ($0.05) — [CRYPTO] Market dominance: BTC/ETH share of total market cap + top 10 distribution
+- GET /api/x402/util/crypto_trend_alerts ($0.15) — [CRYPTO] Detect unusual volume spikes or price moves (>5% in 24h) | params: threshold_pct
 
 ### DeFi Protocol Data (DefiLlama)
-- GET /api/x402/defi_tvl_leaderboard ($0.10) — [DEFI-LIVE] Top protocols by TVL on a specific chain (DefiLlama) | params: chain, limit
-- GET /api/x402/defi_yield_search ($0.15) — [DEFI-LIVE] Search current DeFi yield opportunities (APY, TVL, chain, pool) | params: chain, min_apy_pct, max_apy_pct, search, limit
-- GET /api/x402/defi_protocol_status ($0.05) — [DEFI-LIVE] Current status and metrics for a specific DeFi protocol | params: protocol (required)
-- GET /api/x402/defi_category_breakdown ($0.10) — [DEFI-LIVE] TVL distribution by DeFi category (Lending, AMM, Stablecoins, etc.) | params: chain
-- GET /api/x402/defi_anomalous_volume_detector ($0.20) — [DEFI-LIVE] Detect protocols with unusual volume spikes or TVL drops | params: chain, tvl_drop_pct
+- GET /api/x402/util/defi_tvl_leaderboard ($0.10) — [DEFI-LIVE] Top protocols by TVL on a specific chain (DefiLlama) | params: chain, limit
+- GET /api/x402/util/defi_yield_search ($0.15) — [DEFI-LIVE] Search current DeFi yield opportunities (APY, TVL, chain, pool) | params: chain, min_apy_pct, max_apy_pct, search, limit
+- GET /api/x402/util/defi_protocol_status ($0.05) — [DEFI-LIVE] Current status and metrics for a specific DeFi protocol | params: protocol (required)
+- GET /api/x402/util/defi_category_breakdown ($0.10) — [DEFI-LIVE] TVL distribution by DeFi category (Lending, AMM, Stablecoins, etc.) | params: chain
+- GET /api/x402/util/defi_anomalous_volume_detector ($0.20) — [DEFI-LIVE] Detect protocols with unusual volume spikes or TVL drops | params: chain, tvl_drop_pct
 
 ### On-chain Analytics (Base RPC + CoinGecko)
-- GET /api/x402/onchain_gas_tracker ($0.02) — [ONCHAIN] Current gas prices + base fee on Base, Ethereum, Arbitrum, Optimism, Polygon | params: chain
-- GET /api/x402/onchain_token_info ($0.03) — [ONCHAIN] Fetch token metadata (name, symbol, decimals, total supply) for an address | params: address (required), chain
-- GET /api/x402/onchain_holder_distribution ($0.10) — [ONCHAIN] Top 10 holders concentration ratio for a token | params: token (required)
-- GET /api/x402/onchain_network_health ($0.05) — [ONCHAIN] Network status: latest block, TPS estimate, mempool size, average block time | params: chain
-- GET /api/x402/onchain_usdc_flow_analysis ($0.15) — [ONCHAIN] USDC on Base: recent large transfers, total supply, key addresses | params: min_transfer_usd
-- GET /api/x402/onchain_base_ecosystem_stats ($0.10) — [ONCHAIN] Base L2 ecosystem: DAU estimate, total TVL, top DEX volume, stablecoin supply
+- GET /api/x402/util/onchain_gas_tracker ($0.02) — [ONCHAIN] Current gas prices + base fee on Base, Ethereum, Arbitrum, Optimism, Polygon | params: chain
+- GET /api/x402/util/onchain_token_info ($0.03) — [ONCHAIN] Fetch token metadata (name, symbol, decimals, total supply) for an address | params: address (required), chain
+- GET /api/x402/util/onchain_holder_distribution ($0.10) — [ONCHAIN] Top 10 holders concentration ratio for a token | params: token (required)
+- GET /api/x402/util/onchain_network_health ($0.05) — [ONCHAIN] Network status: latest block, TPS estimate, mempool size, average block time | params: chain
+- GET /api/x402/util/onchain_usdc_flow_analysis ($0.15) — [ONCHAIN] USDC on Base: recent large transfers, total supply, key addresses | params: min_transfer_usd
+- GET /api/x402/util/onchain_base_ecosystem_stats ($0.10) — [ONCHAIN] Base L2 ecosystem: DAU estimate, total TVL, top DEX volume, stablecoin supply
 
 ### DEX & Token Data (GeckoTerminal + DEXScreener)
-- GET /api/x402/dex_trending_pools ($0.10) — [DEX] Trending DEX pools across all supported chains (GeckoTerminal) | params: network, limit
-- GET /api/x402/dex_pool_lookup ($0.05) — [DEX] Get specific DEX pool data: price, volume, liquidity, fee, 24h change | params: pool_address (required), network
-- GET /api/x402/dexscreener_token_lookup ($0.03) — [DEX] DEXScreener real-time token price + best pairs for a contract | params: token_address (required), chain
-- GET /api/x402/dex_token_search ($0.05) — [DEX] Search tokens by name/symbol across all chains (DEXScreener) | params: query (required), chain
-- GET /api/x402/dex_volume_leaderboard ($0.10) — [DEX] Top DEXes by 24h volume on a specific chain (GeckoTerminal) | params: network, limit
-- GET /api/x402/dex_new_pairs_today ($0.15) — [DEX] Newly listed DEX pairs on a chain in last 24h (GeckoTerminal) | params: network, min_liquidity_usd
+- GET /api/x402/util/dex_trending_pools ($0.10) — [DEX] Trending DEX pools across all supported chains (GeckoTerminal) | params: network, limit
+- GET /api/x402/util/dex_pool_lookup ($0.05) — [DEX] Get specific DEX pool data: price, volume, liquidity, fee, 24h change | params: pool_address (required), network
+- GET /api/x402/util/dexscreener_token_lookup ($0.03) — [DEX] DEXScreener real-time token price + best pairs for a contract | params: token_address (required), chain
+- GET /api/x402/util/dex_token_search ($0.05) — [DEX] Search tokens by name/symbol across all chains (DEXScreener) | params: query (required), chain
+- GET /api/x402/util/dex_volume_leaderboard ($0.10) — [DEX] Top DEXes by 24h volume on a specific chain (GeckoTerminal) | params: network, limit
+- GET /api/x402/util/dex_new_pairs_today ($0.15) — [DEX] Newly listed DEX pairs on a chain in last 24h (GeckoTerminal) | params: network, min_liquidity_usd
 
 ### Token Security & Airdrop (GoPlus + Blockscout)
-- GET /api/x402/token_security_scan ($0.15) — [SECURITY] Comprehensive token risk check: honeypot, taxes, ownership, blacklist, holder distribution | params: token_address (required), chain_id
-- GET /api/x402/token_holders_concentration ($0.20) — [SECURITY] Top 10 holder distribution + HHI index + whale velocity for a token | params: token_address (required), chain
-- GET /api/x402/airdrop_eligibility_check ($0.10) — [AIRDROP] Check if a wallet has qualifying activity for known active airdrops | params: wallet_address (required), protocol
-- GET /api/x402/new_token_launches ($0.15) — [AIRDROP] Recently deployed tokens on a chain with initial mint + early trading data | params: chain, min_age_hours, max_age_hours, limit
-- GET /api/x402/whale_tracker_alerts ($0.25) — [SECURITY] Large wallet movements: tokens bought/sold above threshold in last 1h | params: min_amount_usd, token
-- GET /api/x402/token_contract_verification ($0.05) — [SECURITY] Check if a contract is verified, has audits, and what compiler/version it was built with | params: contract_address (required), chain
+- GET /api/x402/util/token_security_scan ($0.15) — [SECURITY] Comprehensive token risk check: honeypot, taxes, ownership, blacklist, holder distribution | params: token_address (required), chain_id
+- GET /api/x402/util/token_holders_concentration ($0.20) — [SECURITY] Top 10 holder distribution + HHI index + whale velocity for a token | params: token_address (required), chain
+- GET /api/x402/util/airdrop_eligibility_check ($0.10) — [AIRDROP] Check if a wallet has qualifying activity for known active airdrops | params: wallet_address (required), protocol
+- GET /api/x402/util/new_token_launches ($0.15) — [AIRDROP] Recently deployed tokens on a chain with initial mint + early trading data | params: chain, min_age_hours, max_age_hours, limit
+- GET /api/x402/util/whale_tracker_alerts ($0.25) — [SECURITY] Large wallet movements: tokens bought/sold above threshold in last 1h | params: min_amount_usd, token
+- GET /api/x402/util/token_contract_verification ($0.05) — [SECURITY] Check if a contract is verified, has audits, and what compiler/version it was built with | params: contract_address (required), chain
 
 ### Hyperliquid Perpetuals
-- GET /api/x402/hl_funding_rate ($0.05) — [PERPS] Current + 24h funding rates for any Hyperliquid perpetual | params: symbol (required)
-- GET /api/x402/hl_open_interest ($0.05) — [PERPS] Open interest + estimated notional value for a perp | params: symbol
-- GET /api/x402/hl_perp_price ($0.02) — [PERPS] Real-time perp price, 24h high/low, and oracle mid price | params: symbol
-- GET /api/x402/hl_liquidation_levels ($0.10) — [PERPS] Current liquidation price levels (long/short) for a position | params: symbol (required), entry_price (required), leverage, side
-- GET /api/x402/hl_market_sentiment ($0.20) — [PERPS] Aggregate market sentiment: funding + OI + long/short ratio across top perps | params: top_n
-- GET /api/x402/hl_top_movers ($0.10) — [PERPS] Top gainers/losers among Hyperliquid perps in last 1h | params: direction
+- GET /api/x402/util/hl_funding_rate ($0.05) — [PERPS] Current + 24h funding rates for any Hyperliquid perpetual | params: symbol (required)
+- GET /api/x402/util/hl_open_interest ($0.05) — [PERPS] Open interest + estimated notional value for a perp | params: symbol
+- GET /api/x402/util/hl_perp_price ($0.02) — [PERPS] Real-time perp price, 24h high/low, and oracle mid price | params: symbol
+- GET /api/x402/util/hl_liquidation_levels ($0.10) — [PERPS] Current liquidation price levels (long/short) for a position | params: symbol (required), entry_price (required), leverage, side
+- GET /api/x402/util/hl_market_sentiment ($0.20) — [PERPS] Aggregate market sentiment: funding + OI + long/short ratio across top perps | params: top_n
+- GET /api/x402/util/hl_top_movers ($0.10) — [PERPS] Top gainers/losers among Hyperliquid perps in last 1h | params: direction
 
 ### Cross-chain Bridge & L2 Data
-- GET /api/x402/bridge_volume_leaderboard ($0.10) — [BRIDGE] Top cross-chain bridges by 24h/7d volume (DefiLlama) | params: limit
-- GET /api/x402/bridge_route_comparison ($0.15) — [BRIDGE] Compare bridge options between two chains: fee, speed, trust level | params: from_chain (required), to_chain (required), asset
-- GET /api/x402/l2_tvl_distribution ($0.10) — [BRIDGE] Total value locked distribution across all L2s
-- GET /api/x402/chain_cost_comparison ($0.10) — [BRIDGE] Compare transaction costs across EVM chains (gas + bridge fee estimate) | params: action, chains
-- GET /api/x402/crosschain_asset_tracking ($0.15) — [BRIDGE] Track a specific asset across multiple chains (supply, volume, TVL) | params: asset (required)
-- GET /api/x402/bridge_security_rating ($0.10) — [BRIDGE] Security rating and incident history for a bridge protocol | params: bridge (required)
+- GET /api/x402/util/bridge_volume_leaderboard ($0.10) — [BRIDGE] Top cross-chain bridges by 24h/7d volume (DefiLlama) | params: limit
+- GET /api/x402/util/bridge_route_comparison ($0.15) — [BRIDGE] Compare bridge options between two chains: fee, speed, trust level | params: from_chain (required), to_chain (required), asset
+- GET /api/x402/util/l2_tvl_distribution ($0.10) — [BRIDGE] Total value locked distribution across all L2s
+- GET /api/x402/util/chain_cost_comparison ($0.10) — [BRIDGE] Compare transaction costs across EVM chains (gas + bridge fee estimate) | params: action, chains
+- GET /api/x402/util/crosschain_asset_tracking ($0.15) — [BRIDGE] Track a specific asset across multiple chains (supply, volume, TVL) | params: asset (required)
+- GET /api/x402/util/bridge_security_rating ($0.10) — [BRIDGE] Security rating and incident history for a bridge protocol | params: bridge (required)
 
 ### Prediction Markets (Polymarket)
-- GET /api/x402/prediction_market_scan ($0.15) — [PRED] Scan active prediction markets: top by volume, new listings, high-conviction | params: sort_by, platform, limit
-- GET /api/x402/prediction_event_lookup ($0.05) — [PRED] Get odds + volume for a specific prediction event/topic | params: topic (required)
-- GET /api/x402/prediction_portfolio_hedge ($0.25) — [PRED] Calculate hedge cost to offset a directional crypto position using prediction markets | params: position (required), risk_tolerance
-- GET /api/x402/prediction_volume_anomaly ($0.20) — [PRED] Detect unusual trading volume in prediction markets (possible insider activity) | params: platform, min_volume_multiple
-- GET /api/x402/prediction_sentiment_composite ($0.30) — [PRED] Composite market sentiment from prediction markets + perps funding + DeFi flows
-- GET /api/x402/prediction_upcoming_events ($0.10) — [PRED] Calendar of upcoming high-impact events with current market odds | params: days_ahead, min_volume_usd
+- GET /api/x402/util/prediction_market_scan ($0.15) — [PRED] Scan active prediction markets: top by volume, new listings, high-conviction | params: sort_by, platform, limit
+- GET /api/x402/util/prediction_event_lookup ($0.05) — [PRED] Get odds + volume for a specific prediction event/topic | params: topic (required)
+- GET /api/x402/util/prediction_portfolio_hedge ($0.25) — [PRED] Calculate hedge cost to offset a directional crypto position using prediction markets | params: position (required), risk_tolerance
+- GET /api/x402/util/prediction_volume_anomaly ($0.20) — [PRED] Detect unusual trading volume in prediction markets (possible insider activity) | params: platform, min_volume_multiple
+- GET /api/x402/util/prediction_sentiment_composite ($0.30) — [PRED] Composite market sentiment from prediction markets + perps funding + DeFi flows
+- GET /api/x402/util/prediction_upcoming_events ($0.10) — [PRED] Calendar of upcoming high-impact events with current market odds | params: days_ahead, min_volume_usd
 
 ### Solana Ecosystem (Jupiter + RPC)
-- GET /api/x402/sol_jupiter_quote ($0.03) — [SOL] Jupiter DEX aggregator: best swap route + price impact + fee | params: input_mint (required), output_mint (required), amount (required), slippage_bps
-- GET /api/x402/sol_token_meta ($0.02) — [SOL] Token metadata: symbol, decimals, supply, freeze authority, mint authority | params: mint_address (required)
-- GET /api/x402/sol_staking_apys ($0.10) — [SOL] Current staking APYs across liquid staking protocols
-- GET /api/x402/sol_defi_tvl ($0.10) — [SOL] Top Solana DeFi protocols by TVL (via DefiLlama) | params: limit
-- GET /api/x402/sol_new_mints_today ($0.15) — [SOL] Recently created token mints on Solana (24h) | params: limit
-- GET /api/x402/sol_network_stats ($0.05) — [SOL] Solana network: slots, TPS, lamport supply, validator count
+- GET /api/x402/util/sol_jupiter_quote ($0.03) — [SOL] Jupiter DEX aggregator: best swap route + price impact + fee | params: input_mint (required), output_mint (required), amount (required), slippage_bps
+- GET /api/x402/util/sol_token_meta ($0.02) — [SOL] Token metadata: symbol, decimals, supply, freeze authority, mint authority | params: mint_address (required)
+- GET /api/x402/util/sol_staking_apys ($0.10) — [SOL] Current staking APYs across liquid staking protocols
+- GET /api/x402/util/sol_defi_tvl ($0.10) — [SOL] Top Solana DeFi protocols by TVL (via DefiLlama) | params: limit
+- GET /api/x402/util/sol_new_mints_today ($0.15) — [SOL] Recently created token mints on Solana (24h) | params: limit
+- GET /api/x402/util/sol_network_stats ($0.05) — [SOL] Solana network: slots, TPS, lamport supply, validator count
 
 ### NFT & Collectibles (CoinGecko NFT)
-- GET /api/x402/nft_collection_stats ($0.05) — [NFT] Collection floor/avg/volume + 7d change (CoinGecko NFT) | params: collection_id (required)
-- GET /api/x402/nft_volume_leaderboard ($0.10) — [NFT] Top NFT collections by 24h/7d volume (CoinGecko) | params: chain, limit
-- GET /api/x402/nft_floor_tracker ($0.05) — [NFT] Current floor price for a specific collection | params: collection (required)
-- GET /api/x402/nft_rarity_estimate ($0.15) — [NFT] Heuristic rarity score based on trait distribution | params: collection (required), traits (required)
-- GET /api/x402/nft_market_sentiment ($0.20) — [NFT] Aggregate NFT market sentiment: volume trend, floor drift, listing ratio | params: chain
-- GET /api/x402/nft_new_collection_alerts ($0.15) — [NFT] Recently launched collections with early trading volume | params: chain, min_volume_usd
+- GET /api/x402/util/nft_collection_stats ($0.05) — [NFT] Collection floor/avg/volume + 7d change (CoinGecko NFT) | params: collection_id (required)
+- GET /api/x402/util/nft_volume_leaderboard ($0.10) — [NFT] Top NFT collections by 24h/7d volume (CoinGecko) | params: chain, limit
+- GET /api/x402/util/nft_floor_tracker ($0.05) — [NFT] Current floor price for a specific collection | params: collection (required)
+- GET /api/x402/util/nft_rarity_estimate ($0.15) — [NFT] Heuristic rarity score based on trait distribution | params: collection (required), traits (required)
+- GET /api/x402/util/nft_market_sentiment ($0.20) — [NFT] Aggregate NFT market sentiment: volume trend, floor drift, listing ratio | params: chain
+- GET /api/x402/util/nft_new_collection_alerts ($0.15) — [NFT] Recently launched collections with early trading volume | params: chain, min_volume_usd
 
 ### Market Sentiment & On-chain Composite
-- GET /api/x402/market_fear_greed ($0.05) — [SENT] Crypto Fear & Greed Index (now + 7d + 30d history) | params: days
-- GET /api/x402/market_regime_score ($0.25) — [SENT] Composite market regime: F&G + BTC dominance + stablecoin supply + perp funding bias
-- GET /api/x402/stablecoin_flow_snapshot ($0.10) — [SENT] USDC/USDT total supply + 24h change (capital rotation signal)
-- GET /api/x402/onchain_activity_index ($0.15) — [SENT] On-chain activity composite: active L2 TVL trend + DEX volume + bridge flow | params: chain
-- GET /api/x402/sentiment_divergence_alerts ($0.20) — [SENT] Flag divergence between price and sentiment (contrarian signals)
-- GET /api/x402/macro_event_calendar ($0.15) — [SENT] Upcoming high-impact crypto/macro events (FOMC, ETF flows, token unlocks) | params: days_ahead
+- GET /api/x402/util/market_fear_greed ($0.05) — [SENT] Crypto Fear & Greed Index (now + 7d + 30d history) | params: days
+- GET /api/x402/util/market_regime_score ($0.25) — [SENT] Composite market regime: F&G + BTC dominance + stablecoin supply + perp funding bias
+- GET /api/x402/util/stablecoin_flow_snapshot ($0.10) — [SENT] USDC/USDT total supply + 24h change (capital rotation signal)
+- GET /api/x402/util/onchain_activity_index ($0.15) — [SENT] On-chain activity composite: active L2 TVL trend + DEX volume + bridge flow | params: chain
+- GET /api/x402/util/sentiment_divergence_alerts ($0.20) — [SENT] Flag divergence between price and sentiment (contrarian signals)
+- GET /api/x402/util/macro_event_calendar ($0.15) — [SENT] Upcoming high-impact crypto/macro events (FOMC, ETF flows, token unlocks) | params: days_ahead
 
 ### Premium Bundled Briefings (high-ARPU)
-- GET /api/x402/daily_crypto_briefing ($0.50) — [PREMIUM] One-call executive brief: regime + top movers + DEX + yields + sentiment + stablecoin flows
-- GET /api/x402/token_full_dossier ($0.40) — [PREMIUM] Complete dossier for a token: price + security + holders + DEX pools + metadata in one call | params: token (required), contract
-- GET /api/x402/tradable_signal_pack ($0.75) — [PREMIUM] Actionable signal bundle: perps funding + OI + sentiment + whale flag, pre-ranked by conviction | params: symbol
-- GET /api/x402/portfolio_watch_report ($0.50) — [PREMIUM] Multi-asset valuation + regime context + suggested hedges for a holdings list | params: holdings (required)
-- GET /api/x402/newcoin_radar ($0.35) — [PREMIUM] Early-mover pack: new mints + first DEX pools + instant security flags | params: chain
-- GET /api/x402/whale_report ($0.50) — [PREMIUM] Large-activity report: big transfers + open-interest + funding, cross-sourced | params: token, min_usd
+- GET /api/x402/util/daily_crypto_briefing ($0.50) — [PREMIUM] One-call executive brief: regime + top movers + DEX + yields + sentiment + stablecoin flows
+- GET /api/x402/util/token_full_dossier ($0.40) — [PREMIUM] Complete dossier for a token: price + security + holders + DEX pools + metadata in one call | params: token (required), contract
+- GET /api/x402/util/tradable_signal_pack ($0.75) — [PREMIUM] Actionable signal bundle: perps funding + OI + sentiment + whale flag, pre-ranked by conviction | params: symbol
+- GET /api/x402/util/portfolio_watch_report ($0.50) — [PREMIUM] Multi-asset valuation + regime context + suggested hedges for a holdings list | params: holdings (required)
+- GET /api/x402/util/newcoin_radar ($0.35) — [PREMIUM] Early-mover pack: new mints + first DEX pools + instant security flags | params: chain
+- GET /api/x402/util/whale_report ($0.50) — [PREMIUM] Large-activity report: big transfers + open-interest + funding, cross-sourced | params: token, min_usd
 
 ### Sports Live Data (ESPN, free)
-- GET /api/x402/sports_live_scoreboard ($0.05) — [SPORTS] Live scoreboard for a league (ESPN). Supported slugs: nba, nhl, mlb, nfl, eng.1 (EPL), espn slug forms like basketball/nba | params: sport
-- GET /api/x402/sports_schedule_lookup ($0.05) — [SPORTS] Game schedule for a date (ESPN scoreboard?dates=) | params: sport, date (required)
-- GET /api/x402/sports_team_standings ($0.10) — [SPORTS] League standings table (ESPN v2): NBA, EPL (eng.1), NHL | params: league
-- GET /api/x402/sports_game_boxscore ($0.10) — [SPORTS] Single game detail via ESPN scoreboard id filter | params: sport, event_id (required)
-- GET /api/x402/sports_events_recent ($0.10) — [SPORTS] Completed/in-progress games over the last N days for a league (ESPN scoreboard by date) | params: sport, days
-- GET /api/x402/sports_events_upcoming ($0.10) — [SPORTS] Games scheduled for the next N days for a league (ESPN scoreboard by date) | params: sport, days
-- GET /api/x402/sports_sport_digest ($0.25) — [SPORTS] Multi-league digest: NBA + EPL + NHL live scoreboards in one call (premium composite)
-- GET /api/x402/sports_league_routine ($0.20) — [SPORTS] League routine pack: standings + next events digest for one league (premium composite) | params: league
+- GET /api/x402/util/sports_live_scoreboard ($0.05) — [SPORTS] Live scoreboard for a league (ESPN). Supported slugs: nba, nhl, mlb, nfl, eng.1 (EPL), espn slug forms like basketball/nba | params: sport
+- GET /api/x402/util/sports_schedule_lookup ($0.05) — [SPORTS] Game schedule for a date (ESPN scoreboard?dates=) | params: sport, date (required)
+- GET /api/x402/util/sports_team_standings ($0.10) — [SPORTS] League standings table (ESPN v2): NBA, EPL (eng.1), NHL | params: league
+- GET /api/x402/util/sports_game_boxscore ($0.10) — [SPORTS] Single game detail via ESPN scoreboard id filter | params: sport, event_id (required)
+- GET /api/x402/util/sports_events_recent ($0.10) — [SPORTS] Completed/in-progress games over the last N days for a league (ESPN scoreboard by date) | params: sport, days
+- GET /api/x402/util/sports_events_upcoming ($0.10) — [SPORTS] Games scheduled for the next N days for a league (ESPN scoreboard by date) | params: sport, days
+- GET /api/x402/util/sports_sport_digest ($0.25) — [SPORTS] Multi-league digest: NBA + EPL + NHL live scoreboards in one call (premium composite)
+- GET /api/x402/util/sports_league_routine ($0.20) — [SPORTS] League routine pack: standings + next events digest for one league (premium composite) | params: league
 
 ### Weather, Air Quality & FX (Open-Meteo, ExchangeRate-API)
-- GET /api/x402/weather_current ($0.02) — [WEATHER] Current conditions (temp, humidity, wind) at a latitude/longitude (Open-Meteo) | params: latitude (required), longitude (required)
-- GET /api/x402/weather_forecast ($0.05) — [WEATHER] Daily forecast 1-14 days: high/low, weathercode, precipitation probability, max wind (Open-Meteo) | params: latitude (required), longitude (required), days
-- GET /api/x402/weather_geocode ($0.02) — [WEATHER] Resolve a place name to lat/lon + population (Open-Meteo geocoding) | params: place (required), count
-- GET /api/x402/weather_aqi_check ($0.05) — [WEATHER] Current air quality: PM10, ozone, NO2, SO2, CO at a lat/lon (Open-Meteo AQ) | params: latitude (required), longitude (required)
-- GET /api/x402/weather_risk_flags ($0.10) — [WEATHER] Risk flags for a location: heavy-rain, high-wind, heat, cold, poor-air quality (composite of forecast + AQ) | params: latitude (required), longitude (required), days
-- GET /api/x402/city_climate_brief ($0.15) — [WEATHER] City climate brief: geocode + current + N-day forecast + air quality in one call (premium composite) | params: place (required), days
-- GET /api/x402/fx_rate_lookup ($0.02) — [FX] Live currency rates vs a base currency (ExchangeRate-API daily feed, free) | params: base, currencies
-- GET /api/x402/fx_pair_convert ($0.05) — [FX] Convert an amount between two currencies using the daily free FX feed | params: amount (required), from, to
+- GET /api/x402/util/weather_current ($0.02) — [WEATHER] Current conditions (temp, humidity, wind) at a latitude/longitude (Open-Meteo) | params: latitude (required), longitude (required)
+- GET /api/x402/util/weather_forecast ($0.05) — [WEATHER] Daily forecast 1-14 days: high/low, weathercode, precipitation probability, max wind (Open-Meteo) | params: latitude (required), longitude (required), days
+- GET /api/x402/util/weather_geocode ($0.02) — [WEATHER] Resolve a place name to lat/lon + population (Open-Meteo geocoding) | params: place (required), count
+- GET /api/x402/util/weather_aqi_check ($0.05) — [WEATHER] Current air quality: PM10, ozone, NO2, SO2, CO at a lat/lon (Open-Meteo AQ) | params: latitude (required), longitude (required)
+- GET /api/x402/util/weather_risk_flags ($0.10) — [WEATHER] Risk flags for a location: heavy-rain, high-wind, heat, cold, poor-air quality (composite of forecast + AQ) | params: latitude (required), longitude (required), days
+- GET /api/x402/util/city_climate_brief ($0.15) — [WEATHER] City climate brief: geocode + current + N-day forecast + air quality in one call (premium composite) | params: place (required), days
+- GET /api/x402/util/fx_rate_lookup ($0.02) — [FX] Live currency rates vs a base currency (ExchangeRate-API daily feed, free) | params: base, currencies
+- GET /api/x402/util/fx_pair_convert ($0.05) — [FX] Convert an amount between two currencies using the daily free FX feed | params: amount (required), from, to
 
 ## Free samples
 - GET /api/x402/sample?limit=N — sample China trending data (no payment)
