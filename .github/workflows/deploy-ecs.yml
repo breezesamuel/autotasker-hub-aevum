@@ -137,8 +137,8 @@ jobs:
           tc=d.get(\"toolCount\",0)
           print(\"  toolCount:\", tc)
           print(\"  protocol:\", d.get(\"protocol\"))
-          if tc < 180:
-            print(\"  WARN expected ~183 data tools, got \" + str(tc) + \" - deployment not yet effective\")
+          if tc < 1700:
+            print(\"  WARN expected ~1725 tools, got \" + str(tc) + \" - check module sync\")
           else:
             print(\"  OK all data endpoints registered\")
           "
