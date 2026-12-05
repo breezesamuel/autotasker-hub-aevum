@@ -44,8 +44,8 @@
     "llmsTxt": "https://autotasker.highkingflower.com/llms.txt"
   },
   "stats": {
-    "totalTools": 86,
-    "categories": 14,
+    "totalTools": 90,
+    "categories": 15,
     "priceRange": "$0.02 - $0.75 USDC per call",
     "dataSources": [
       "CoinGecko",
@@ -494,6 +494,26 @@
       "name": "fx_pair_convert",
       "priceUsd": 0.05,
       "category": "weather"
+    },
+    {
+      "name": "evm_chain_lookup",
+      "priceUsd": 0.02,
+      "category": "payment"
+    },
+    {
+      "name": "payment_request_build",
+      "priceUsd": 0.05,
+      "category": "payment"
+    },
+    {
+      "name": "commission_split_calc",
+      "priceUsd": 0.01,
+      "category": "payment"
+    },
+    {
+      "name": "payment_channel_stats",
+      "priceUsd": 0.02,
+      "category": "payment"
     }
   ]
 }
