@@ -64,15 +64,25 @@ jobs:
           echo "core + discovery uploaded"
 
       - name: Provision test-credit secret (ECS-local, 0600; trial feature off if unset)
-        if: ${{ secrets.TEST_CREDIT_SECRET != '' }}
         run: |
+          # Public-repo rule: `secrets` context is not usable in `if:` expressions,
+          # so the gate happens on the box: when the secret is unset, GitHub
+          # expands it to empty and the heredoc delivers an empty line; the
+          # length check below then refuses to provision (feature stays off).
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$ECS" '
           set -e
           mkdir -p /www/autotasker/data
           umask 077
-          cat > /www/autotasker/data/test-credit-secret
-          chmod 600 /www/autotasker/data/test-credit-secret
-          echo "test-credit secret provisioned ($(wc -c < /www/autotasker/data/test-credit-secret) bytes, mode 600)"
+          cat > /www/autotasker/data/test-credit-secret.in
+          chmod 600 /www/autotasker/data/test-credit-secret.in
+          if [ "$(wc -c < /www/autotasker/data/test-credit-secret.in)" -ge 32 ]; then
+            mv /www/autotasker/data/test-credit-secret.in /www/autotasker/data/test-credit-secret
+            chmod 600 /www/autotasker/data/test-credit-secret
+            echo "test-credit secret provisioned ($(wc -c < /www/autotasker/data/test-credit-secret) bytes, mode 600)"
+          else
+            rm -f /www/autotasker/data/test-credit-secret
+            echo "TEST_CREDIT_SECRET empty - trial feature OFF (fail-closed); stale secret removed"
+          fi
           ' <<'PROV_EOF'
           ${{ secrets.TEST_CREDIT_SECRET }}
           PROV_EOF
